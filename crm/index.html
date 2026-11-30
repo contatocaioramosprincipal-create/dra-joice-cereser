@@ -509,6 +509,19 @@ aside .axis{color:#A8957F!important;letter-spacing:.18em!important}
 
 @media(max-width:860px){.mnav{overflow-x:auto;justify-content:flex-start!important;scrollbar-width:none}.mnav::-webkit-scrollbar{display:none}.mnav button{flex:none!important;min-width:72px}}
 .site-page{padding-bottom:24px}.site-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.site-tabs button{padding:10px 17px;background:var(--papel);border:1px solid var(--linha);border-radius:999px;cursor:pointer;font:500 12px var(--body)}.site-tabs button[aria-pressed="true"]{background:var(--caramelo);color:#fff;border-color:var(--caramelo)}#siteFrame{display:block;width:100%;height:calc(100vh - 215px);min-height:580px;border:1px solid var(--linha);border-radius:20px;background:var(--linho)}@media(max-width:860px){#siteFrame{height:calc(100dvh - 245px);min-height:440px}.site-page{padding:16px 12px 95px}}
+
+/* JOICE CARE | central de acompanhamento */
+.jc-intel{position:relative;overflow:hidden;border:1px solid var(--linha);border-radius:24px;background:var(--papel);margin:0 0 22px;box-shadow:0 14px 40px -32px rgba(47,33,26,.45)}
+.jc-intel-top{position:relative;background:linear-gradient(110deg,#2f211a,#554135);color:#f5ede2;padding:27px 30px;display:flex;justify-content:space-between;align-items:center;gap:24px;overflow:hidden}
+.jc-intel-top:after{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(227,197,158,.16);border-radius:50%;right:6%;top:-130px;box-shadow:0 0 0 25px rgba(227,197,158,.05),0 0 0 55px rgba(227,197,158,.04);pointer-events:none}
+.jc-intel-top>*{position:relative;z-index:1}.jc-intel-kicker{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#e3c59e}
+.jc-intel-top h2{font-size:clamp(27px,3.2vw,40px);margin:8px 0}.jc-intel-top p{font-size:13px;margin:0;color:#eadbc6;max-width:520px}
+.jc-intel-top .btn{background:#e3c59e;color:#2f211a;flex-shrink:0}.jc-intel-body{padding:22px 25px}.jc-intel-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.jc-metric{border:1px solid var(--linha);border-radius:16px;padding:15px;background:#fbf6ef;min-width:0}.jc-metric strong{display:block;font:400 38px/1 var(--display);margin:8px 0;color:var(--cafe);font-variant-numeric:tabular-nums}.jc-metric span{display:block;font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--texto)}.jc-metric small{font-size:11px;color:var(--mudo)}
+.jc-intel-cols{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-top:20px}.jc-intel-col{border-top:1px solid var(--linha);padding-top:14px;min-width:0}.jc-intel-col h3{font-size:23px;margin-bottom:10px}
+.jc-intel-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--linha);font-size:13px}.jc-intel-row b{font-weight:500}.jc-intel-row small{display:block;color:var(--mudo);font-size:11px}.jc-intel-row button{flex-shrink:0}.jc-intel-state{display:inline-flex;gap:6px;align-items:center;font-size:11px;font-weight:500}.jc-intel-state:before{content:"";width:7px;height:7px;border-radius:100%;background:#71824d}.jc-intel-state.warn:before{background:#b36c32}.jc-intel-state.unknown:before{background:#aaa}.jc-intel-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:11px;color:var(--mudo)}.jc-intel-foot a{color:var(--caramelo)}
+@media(max-width:900px){.jc-intel-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.jc-intel-cols{grid-template-columns:1fr}.jc-intel-top{align-items:flex-start;flex-direction:column;padding:22px}.jc-intel-body{padding:16px}.jc-intel-foot{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -568,6 +581,13 @@ aside .axis{color:#A8957F!important;letter-spacing:.18em!important}
       <div class="next" id="hjNext"></div>
     </div>
     <div class="kp" id="hjKp"></div>
+    <section class="jc-intel" aria-labelledby="jcIntelTitle">
+      <div class="jc-intel-top"><div><div class="jc-intel-kicker">Joice Care · Inteligência do consultório</div><h2 id="jcIntelTitle">O cuidado começa antes da consulta.</h2><p>Uma visão integrada da jornada das famílias: novos pedidos, agenda, acompanhamento e tecnologia.</p></div><button type="button" class="btn" id="jcIntelAI">Experimentar secretária IA</button></div>
+      <div class="jc-intel-body"><div id="jcIntelMetrics" class="jc-intel-metrics" aria-live="polite"><p class="hint">Carregando indicadores reais…</p></div>
+        <div class="jc-intel-cols"><div class="jc-intel-col"><h3>Prioridades do consultório</h3><div id="jcIntelPriority" aria-live="polite">Consultando…</div></div><div class="jc-intel-col"><h3>Conexões e canais</h3><div id="jcIntelHealth" aria-live="polite">Verificando…</div></div></div>
+        <div class="jc-intel-foot"><span id="jcIntelStamp">Dados do CRM, sem estimativas de faturamento.</span><button type="button" id="jcIntelRefresh" class="btn btn-line" style="padding:8px 12px">Atualizar indicadores</button></div>
+      </div>
+    </section>
     <div class="tgrid">
       <div>
         <div class="panel"><h3>Agenda de hoje <small id="hjCount"></small></h3><div class="tl2" id="hjList"></div></div>
@@ -585,7 +605,7 @@ aside .axis{color:#A8957F!important;letter-spacing:.18em!important}
   <section class="page" id="v-plano" hidden>
     <div class="top"><div><div class="s">Planejamento</div><h1>O que vem por aí no seu sistema</h1></div></div>
     <div class="done"><h3>Já está funcionando</h3><ul>
-      <li>Site com agendamento e horários online</li><li>Funil de pacientes</li><li>Agenda semanal integrada ao site</li>
+      <li>Site com pedido de consulta; horários sujeitos à disponibilidade atualizada</li><li>Funil de pacientes</li><li>Agenda semanal integrada ao site</li>
       <li>Tela Hoje com indicadores</li><li>Busca rápida de famílias e crianças</li><li>Ficha da criança</li>
       <li>Curvas de crescimento da OMS</li><li>App da família no celular</li><li>Marcos do desenvolvimento por criança</li><li>Relatórios e mapa de calor do site</li>
     </ul></div>
@@ -967,7 +987,7 @@ function ageTxt(birth,at){if(!birth)return '';var b=dayObj(birth),a=at?dayObj(at
 
 /* ---------- HOJE ---------- */
 var hjTimer=null,hjData=null;
-function loadHoje(){rpc('joice_today',{p_token:token}).then(function(T){hjData=T;renderHoje(T)}).catch(function(e){$('#hjSum').textContent=e.message})}
+function loadHoje(){loadIntelligence();rpc('joice_today',{p_token:token}).then(function(T){hjData=T;renderHoje(T)}).catch(function(e){$('#hjSum').textContent=e.message})}
 function renderHoje(T){
   var p=nowSP(),MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   $('#hjDate').textContent=WD[wdOf(isoDay(new Date()))]+', '+(+p.day)+' de '+MES[+p.month-1];
@@ -1152,7 +1172,7 @@ function famBox(l){var el=$('#dFam');if(!el)return;
 
 /* ---------- secretária CRM V1: atendimento guiado e reserva interna real ---------- */
 function openSecretary(){
-  modal('<div class="mh"><div class="s">Atendimento · Agenda interna</div><h2>Secretária da Dra. Joice</h2><button type="button" class="btn-ic x" data-close aria-label="Fechar"><svg><use href="#i-x"/></svg></button></div><div class="mb"><p class="hint" style="margin:0 0 14px">Atendimento guiado. A reserva é gravada na agenda deste CRM, não na Rede D’Or. Nenhuma mensagem externa é enviada.</p><label class="field" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="secTest" checked> Modo teste (registro real identificado e removível, sem telefone)</label><div id="secChat" role="log" aria-live="polite" style="display:grid;gap:10px;margin:16px 0;max-height:290px;overflow:auto"></div><form id="secForm" style="display:grid;gap:10px"><div id="secControls"></div><div class="err" id="secErr" role="alert"></div></form><section id="secAI" style="margin-top:18px;padding:14px;border:1px solid var(--linha);border-radius:14px;background:var(--papel)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-weight:500">Converse com a IA</b><small id="secAIStatus" class="hint" style="margin:0">Verificando conexão…</small></div><p class="hint">Simulação administrativa: use somente perguntas fictícias, sem nomes, telefones ou informações de saúde. A confirmação e gravação continuam na agenda do CRM.</p><form id="secAIForm"><label class="field"><span>Pergunte à secretária</span><textarea id="secAIQuestion" maxlength="500" rows="2" placeholder="Ex.: Onde a doutora atende?" required></textarea></label><button type="submit" class="btn btn-gold" id="secAIAsk">Enviar à IA</button></form><p class="err" id="secAIErr" role="alert"></p></section></div>');
+  modal('<div class="mh"><div class="s">Atendimento · Agenda interna</div><h2>Secretária da Dra. Joice</h2><button type="button" class="btn-ic x" data-close aria-label="Fechar"><svg><use href="#i-x"/></svg></button></div><div class="mb"><p class="hint" style="margin:0 0 14px">Converse com a IA ou siga o fluxo de agendamento. A reserva fica na agenda interna, a confirmar pela equipe. Nenhuma mensagem externa é enviada.</p><label class="field" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="secTest" checked> Modo teste (registro real identificado e removível, sem telefone)</label><div id="secChat" role="log" aria-live="polite" style="display:grid;gap:10px;margin:16px 0;max-height:290px;overflow:auto"></div><form id="secForm" style="display:grid;gap:10px"><div id="secControls"></div><div class="err" id="secErr" role="alert"></div></form><section id="secAI" style="margin-top:18px;padding:14px;border:1px solid var(--linha);border-radius:14px;background:var(--papel)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-weight:500">Converse com a IA</b><small id="secAIStatus" class="hint" style="margin:0">Verificando conexão…</small></div><p class="hint">Simulação administrativa: use somente perguntas fictícias, sem nomes, telefones ou informações de saúde. A confirmação e gravação continuam na agenda do CRM.</p><form id="secAIForm"><label class="field"><span>Pergunte à secretária</span><textarea id="secAIQuestion" maxlength="500" rows="2" placeholder="Ex.: Onde a doutora atende?" required></textarea><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn btn-line" data-sec-prompt="Onde a doutora atende?">Local</button><button type="button" class="btn btn-line" data-sec-prompt="Quais convênios a doutora atende?">Convênios</button><button type="button" class="btn btn-line" data-sec-prompt="Como agendar uma consulta?">Agendamento</button></div></label><button type="submit" class="btn btn-gold" id="secAIAsk">Enviar à IA</button></form><p class="err" id="secAIErr" role="alert"></p></section></div>');
   var state={step:0,name:'',child:'',phone:'',slot:'',busy:false,done:false,booking:null,test:true};
   function say(who,msg){var log=$('#secChat');if(!log)return;var p=document.createElement('div');p.style.cssText='padding:11px 14px;border-radius:14px;max-width:94%;white-space:pre-wrap;overflow-wrap:anywhere;'+(who==='Você'?'background:var(--areia);justify-self:end':'background:var(--salvia);justify-self:start');var b=document.createElement('b');b.textContent=who+' · ';b.style.fontWeight='500';p.appendChild(b);p.appendChild(document.createTextNode(msg));log.appendChild(p);log.scrollTop=log.scrollHeight;}
   function ctrl(html){var e=$('#secControls');if(e)e.innerHTML=html;}
@@ -1175,6 +1195,7 @@ function openSecretary(){
     if(state.step===4){state.busy=true;ctrl('<p class="hint">Gravando na agenda…</p>');rpc('joice_secretary_book',{p_token:token,p:{parent_name:state.name,child_name:state.child,phone:state.phone,slot:state.slot,test:state.test,confirmed:true}}).then(function(r){state.busy=false;state.done=true;state.booking=r;calDay=state.slot.slice(0,10);go('agenda');refreshAll();if(!$('#secControls')){toast('Consulta registrada no CRM.');return;}say('Secretária','Pronto! '+(state.test?'O agendamento de teste':'A reserva')+' foi gravado na agenda do CRM para '+whenTxt(state.slot+':00-03:00')+'. Status: A confirmar. Não é uma confirmação hospitalar.');ctrl('<button type="button" class="btn btn-solid" id="secAgenda">Ver na agenda</button> '+(state.test?'<button type="button" class="btn btn-line" id="secClean">Remover este teste</button>':''));$('#secAgenda').onclick=function(){closeModal();go('agenda');};var clean=$('#secClean');if(clean)clean.onclick=function(){clean.disabled=true;rpc('joice_lead_delete',{p_token:token,p_id:r.lead_id}).then(function(){say('Secretária','Registro de teste e consulta removidos.');ctrl('<button type="button" class="btn btn-solid" id="secAgain">Novo teste</button>');$('#secAgain').onclick=function(){$('#secTest').disabled=false;start();};refreshAll();}).catch(function(e){clean.disabled=false;error(e.message);});};}).catch(function(e){state.busy=false;error(e.message+' Confira a agenda antes de repetir o agendamento.');ctrl('<button type="button" class="btn btn-line" id="secCheck">Ver agenda</button> <button type="button" class="btn btn-line" id="secRetry">Consultar outros horários</button>');$('#secCheck').onclick=function(){closeModal();go('agenda');};$('#secRetry').onclick=askSlots;});}
   };
 
+  $('[data-sec-prompt]',$('#secAI')).forEach(function(b){b.onclick=function(){$('#secAIQuestion').value=b.dataset.secPrompt;$('#secAIQuestion').focus();};});
   var aiBusy=false, aiEndpoint=SB+'/functions/v1/joice-secretary-ai';
   fetch(aiEndpoint,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error();return r.json();}).then(function(r){var el=$('#secAIStatus');if(el)el.textContent=r.configured?'Chave configurada':'Chave não configurada';}).catch(function(){var el=$('#secAIStatus');if(el)el.textContent='Conexão indisponível';});
   $('#secAIForm').onsubmit=function(e){e.preventDefault();if(aiBusy||!state.test)return;var q=$('#secAIQuestion').value.trim();if(!q)return;if(/\d{4,}|@|\bcpf\b|\brg\b/i.test(q)){$('#secAIErr').textContent='Use apenas perguntas fictícias, sem identificadores.';return;}
@@ -1185,6 +1206,38 @@ function openSecretary(){
 }
 $('#secretaryOpen').onclick=openSecretary;
 $('#secretaryNav').onclick=openSecretary;
+
+
+/* JOICE CARE dashboard: only authenticated existing RPCs; no data exported */
+var jcIntelVersion=0;
+function loadIntelligence(){
+ var v=++jcIntelVersion, t=isoDay(new Date()),end=addD(t,31);
+ var metric=$('#jcIntelMetrics'),prior=$('#jcIntelPriority'),health=$('#jcIntelHealth');if(!metric)return;
+ function tile(label,val,note){return '<div class="jc-metric"><span>'+esc(label)+'</span><strong>'+esc(val)+'</strong><small>'+esc(note)+'</small></div>';}
+ function row(title,detail,action,label){return '<div class="jc-intel-row"><div><b>'+esc(title)+'</b><small>'+esc(detail)+'</small></div>'+(action?'<button class="btn btn-line" type="button" data-jcgo="'+esc(action)+'" style="padding:8px 12px">'+esc(label)+'</button>':'')+'</div>';}
+ function state(title,detail,status,kind){return '<div class="jc-intel-row"><div><b>'+esc(title)+'</b><small>'+esc(detail)+'</small></div><span class="jc-intel-state '+esc(kind||'')+'">'+esc(status)+'</span></div>';}
+ function call(fn,p){return rpc(fn,Object.assign({p_token:token},p||{}));}
+ function safe(p){return p.then(function(d){return {ok:true,d:d};}).catch(function(){return {ok:false};});}
+ Promise.all([safe(call('joice_crm_board')),safe(call('joice_appts',{p_from:t+'T00:00:00-03:00',p_to:end+'T00:00:00-03:00'})),safe(call('joice_ext_status')),safe(fetch(SB+'/functions/v1/joice-secretary-ai',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error();return r.json();}))]).then(function(r){
+ if(v!==jcIntelVersion)return;
+ var contacts=r[0].ok?(r[0].d||[]).filter(function(l){return !l.archived&&!String(l.parent_name||'').startsWith('[TESTE]');}):null;
+ var appts=r[1].ok?(r[1].d||[]).filter(function(a){return a.kind!=='bloqueio'&&!String(a.parent_name||'').startsWith('[TESTE]')&&new Date(a.starts_at)>=new Date()&&['pendente','confirmado'].includes(a.status);}):null;
+ var fresh=contacts?contacts.filter(function(l){return l.status==='novo';}):null;
+ var pending=appts?appts.filter(function(a){return a.status==='pendente';}):null;
+ var aged=fresh?fresh.filter(function(l){return Date.now()-new Date(l.created_at)>86400000;}).length:null;
+ metric.innerHTML=tile('Contatos ativos',contacts?contacts.length:'—','Registros sem testes')+tile('Novos pedidos',fresh?fresh.length:'—','Etapa Novo')+tile('Próximas consultas',appts?appts.length:'—','Até 30 dias · CRM')+tile('A confirmar',pending?pending.length:'—','Até 30 dias · CRM');
+ prior.innerHTML=row('Pedidos novos há mais de 24h',aged===null?'Não foi possível consultar':aged+' contato(s) para revisar','funil','Abrir funil')+row('Consultas a confirmar',pending===null?'Não foi possível consultar':pending.length+' reserva(s) interna(s)','agenda','Ver agenda')+row('Disponibilidade e horários','Revise a grade e o espelho hospitalar','horarios','Configurar');
+ $('[data-jcgo]',prior).forEach(function(b){b.onclick=function(){go(b.dataset.jcgo);};});
+ var ext=r[2].ok?r[2].d:null,ai=r[3].ok?r[3].d:null;
+ health.innerHTML=state('CRM e agenda interna',r[0].ok&&r[1].ok?'Consulta ao banco concluída':'Consulta incompleta',r[0].ok&&r[1].ok?'Conectado':'Verificar',r[0].ok&&r[1].ok?'':'warn')+
+ state('Espelho Rede D’Or',ext&&ext.last_ok?'Última atualização: '+fmtD(isoDay(ext.last_ok))+' às '+hmTxt(ext.last_ok):'Sem atualização confirmada',ext?(ext.fresh?'Atualizado':'Desatualizado'):'Indisponível',ext&&ext.fresh?'':'warn')+
+ state('Secretária IA','Modo de teste administrativo',ai&&ai.configured?'Chave configurada':'Verificar',ai&&ai.configured?'':'warn')+
+ state('WhatsApp automático','Sem disparo automático homologado','Não ativado','unknown');
+ $('#jcIntelStamp').textContent='Atualizado às '+hm(new Date())+' · dados do CRM · testes excluídos.';
+ });
+}
+$('#jcIntelAI').onclick=openSecretary;
+$('#jcIntelRefresh').onclick=loadIntelligence;
 
 /* ---------- início ---------- */
 rpc('joice_me',{p_token:token}).then(function(r){if(r)me=r;if(r&&r.must_change){location.replace('/painel/?next=crm');return}$('#app').hidden=false;go(location.hash.slice(1)||'hoje');getCfg();loadLeads()});
