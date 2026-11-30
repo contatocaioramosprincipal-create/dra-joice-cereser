@@ -535,7 +535,7 @@ aside .axis{color:#A8957F!important;letter-spacing:.18em!important}
 <aside>
   <div class="brand"><svg><use href="#i-bear"/></svg><div><b>Joice Cereser</b><small>Agenda</small></div></div>
   <button class="kbtn" id="kbtn"><svg><use href="#i-search"/></svg>Buscar<kbd>Ctrl K</kbd></button>
-  <nav id="nav">
+  <nav id="nav"><button type="button" id="secretaryNav"><svg><use href="#i-cal"/></svg>Secretária · Testar</button>
     <button data-v="hoje"><svg><use href="#i-home"/></svg>Hoje</button>
     <button data-v="funil"><svg><use href="#i-board"/></svg>Funil<span class="badge" data-badge hidden></span></button>
     <button data-v="agenda"><svg><use href="#i-cal"/></svg>Agenda</button>
@@ -635,7 +635,7 @@ aside .axis{color:#A8957F!important;letter-spacing:.18em!important}
   <!-- AGENDA -->
   <section class="page" id="v-agenda" hidden>
     <div class="top"><div><div class="s">Agenda</div><h1>Consultas da <em>semana</em></h1></div>
-      <div class="tools"><div class="seg" id="calMode"><button data-v="week" aria-pressed="true">Semana</button><button data-v="day">Dia</button></div><button class="btn btn-solid" id="newAppt">+ Marcar consulta</button></div></div>
+      <div class="tools"><div class="seg" id="calMode"><button data-v="week" aria-pressed="true">Semana</button><button data-v="day">Dia</button></div><button class="btn btn-gold" id="secretaryOpen">Secretária · Testar</button><button class="btn btn-solid" id="newAppt">+ Marcar consulta</button></div></div>
     <div class="cal-bar"><button class="btn-ic" id="prev" aria-label="Anterior"><svg><use href="#i-l"/></svg></button><button class="btn btn-line" id="today" style="padding:10px 16px">Hoje</button><button class="btn-ic" id="next" aria-label="Próximo"><svg><use href="#i-r"/></svg></button><h2 id="calTitle"></h2></div>
     <div class="cal-wrap"><div class="cal" id="cal"></div></div>
     <div class="legend"><span><i style="background:#F6E6D6;border-color:#A26B44"></i>A confirmar</span><span><i style="background:#E4E8D3;border-color:#5B5A3C"></i>Confirmada</span><span><i style="background:#2F211A;border-color:#E3C59E"></i>Realizada</span><span><i style="background:#F2DDD5;border-color:#B4543B"></i>Faltou</span><span><i style="background:#E8E0D6;border-color:#8A7566"></i>Bloqueio</span><span><i style="background:rgba(220,224,208,.6);border-color:transparent"></i>Horário de atendimento</span></div>
@@ -1148,6 +1148,36 @@ function famBox(l){var el=$('#dFam');if(!el)return;
         var url=wa(l.phone,msg);if(w)w.location=url;else window.open(url,'_blank');
         $('#famCode').innerHTML='<p class="hint" style="margin:12px 0 0">Código enviado: <b style="font-size:16px;letter-spacing:.2em;color:var(--cafe)">'+code+'</b>. Ele vale até um novo ser gerado.</p>'}).catch(function(e){if(w)w.close();toast(e.message)})};
   }).catch(function(){el.innerHTML='<p class="hint">Não foi possível carregar.</p>'})}
+
+
+/* ---------- secretária CRM V1: atendimento guiado e reserva interna real ---------- */
+function openSecretary(){
+  modal('<div class="mh"><div class="s">Atendimento · Agenda interna</div><h2>Secretária da Dra. Joice</h2><button type="button" class="btn-ic x" data-close aria-label="Fechar"><svg><use href="#i-x"/></svg></button></div><div class="mb"><p class="hint" style="margin:0 0 14px">Atendimento guiado. A reserva é gravada na agenda deste CRM, não na Rede D’Or. Nenhuma mensagem externa é enviada.</p><label class="field" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="secTest" checked> Modo teste (registro real identificado e removível, sem telefone)</label><div id="secChat" role="log" aria-live="polite" style="display:grid;gap:10px;margin:16px 0;max-height:290px;overflow:auto"></div><form id="secForm" style="display:grid;gap:10px"><div id="secControls"></div><div class="err" id="secErr" role="alert"></div></form></div>');
+  var state={step:0,name:'',child:'',phone:'',slot:'',busy:false,done:false,booking:null,test:true};
+  function say(who,msg){var log=$('#secChat');if(!log)return;var p=document.createElement('div');p.style.cssText='padding:11px 14px;border-radius:14px;max-width:94%;white-space:pre-wrap;overflow-wrap:anywhere;'+(who==='Você'?'background:var(--areia);justify-self:end':'background:var(--salvia);justify-self:start');var b=document.createElement('b');b.textContent=who+' · ';b.style.fontWeight='500';p.appendChild(b);p.appendChild(document.createTextNode(msg));log.appendChild(p);log.scrollTop=log.scrollHeight;}
+  function ctrl(html){var e=$('#secControls');if(e)e.innerHTML=html;}
+  function error(msg){var e=$('#secErr');if(e)e.textContent=msg||'';}
+  function textField(label,max,type){ctrl('<label class="field"><span>'+label+'</span><input id="secAnswer" maxlength="'+max+'" '+(type==='tel'?'inputmode="tel"':'')+' autocomplete="off"></label><button type="submit" class="btn btn-solid">Enviar</button>');$('#secAnswer').focus();}
+  function askSlots(){state.step=3;state.busy=true;ctrl('<p class="hint">Consultando a agenda interna…</p>');error('');
+    rpc('joice_secretary_slots',{p_token:token}).then(function(a){if(!$('#secControls'))return;state.busy=false;var slots=(a&&a.slots)||[];if(!slots.length){say('Secretária','Não há horários livres na grade interna configurada. Não vou inventar disponibilidade.');ctrl('<button type="button" class="btn btn-line" id="secReload">Consultar novamente</button>');$('#secReload').onclick=askSlots;return;}
+    say('Secretária','Encontrei horários disponíveis na agenda interna. Qual é o melhor para você? A confirmação da Rede D’Or é separada.');
+    var dates=Array.from(new Set(slots.map(function(s){return s.slice(0,10)})));
+    ctrl('<label class="field"><span>Dia</span><select id="secDay">'+dates.map(function(d){return '<option value="'+esc(d)+'">'+esc(cap(WD[wdOf(d)])+', '+fmtD(d))+'</option>'}).join('')+'</select></label><label class="field"><span>Horário</span><select id="secTime"></select></label><button type="submit" class="btn btn-solid">Escolher horário</button>');
+    function renderTimes(){var d=$('#secDay').value;$('#secTime').innerHTML=slots.filter(function(s){return s.slice(0,10)===d}).map(function(s){return '<option value="'+esc(s)+'">'+esc(s.slice(11))+'</option>'}).join('');}$('#secDay').onchange=renderTimes;renderTimes();
+    }).catch(function(e){state.busy=false;error(e.message);ctrl('<button type="button" class="btn btn-line" id="secReload">Tentar novamente</button>');var b=$('#secReload');if(b)b.onclick=askSlots;});}
+  function start(){state={step:0,name:'',child:'',phone:'',slot:'',busy:false,done:false,booking:null,test:$('#secTest').checked};$('#secChat').textContent='';error('');say('Secretária','Olá! Sou a secretária da Dra. Joice Cereser. Posso ajudar a marcar uma consulta na agenda interna. Qual é o nome do responsável?');textField('Nome do responsável',70);}
+  $('#secTest').onchange=function(){if(!state.busy)start();};
+  $('#secForm').onsubmit=function(e){e.preventDefault();if(state.busy||state.done)return;error('');
+    if(state.step===0){var n=$('#secAnswer').value.trim();if(n.length<2){error('Informe o nome do responsável.');return;}state.name=n;$('#secTest').disabled=true;say('Você',n);say('Secretária','Qual é o nome da criança? Se preferir, pode deixar em branco.');state.step=1;textField('Nome da criança (opcional)',70);return;}
+    if(state.step===1){state.child=$('#secAnswer').value.trim();say('Você',state.child||'Prefiro não informar agora');if(state.test){askSlots();return;}say('Secretária','Qual é o WhatsApp do responsável?');state.step=2;textField('WhatsApp com DDD',22,'tel');return;}
+    if(state.step===2){var p=$('#secAnswer').value.replace(/\D/g,'');if(p.length<10||p.length>13){error('Informe um telefone válido com DDD.');return;}state.phone=p;say('Você',fmtPhone(p));askSlots();return;}
+    if(state.step===3){var sel=$('#secTime');if(!sel||!sel.value)return;state.slot=sel.value;say('Você',whenTxt(state.slot+':00-03:00'));say('Secretária','Posso registrar '+(state.test?'um agendamento de TESTE':'a consulta')+' para '+state.name+' em '+whenTxt(state.slot+':00-03:00')+'? Ela ficará na agenda do CRM como A confirmar.');state.step=4;ctrl('<button type="submit" class="btn btn-solid">Confirmar e gravar no CRM</button> <button type="button" class="btn btn-line" id="secBack">Outro horário</button>');$('#secBack').onclick=askSlots;return;}
+    if(state.step===4){state.busy=true;ctrl('<p class="hint">Gravando na agenda…</p>');rpc('joice_secretary_book',{p_token:token,p:{parent_name:state.name,child_name:state.child,phone:state.phone,slot:state.slot,test:state.test,confirmed:true}}).then(function(r){state.busy=false;state.done=true;state.booking=r;calDay=state.slot.slice(0,10);go('agenda');refreshAll();if(!$('#secControls')){toast('Consulta registrada no CRM.');return;}say('Secretária','Pronto! '+(state.test?'O agendamento de teste':'A reserva')+' foi gravado na agenda do CRM para '+whenTxt(state.slot+':00-03:00')+'. Status: A confirmar. Não é uma confirmação hospitalar.');ctrl('<button type="button" class="btn btn-solid" id="secAgenda">Ver na agenda</button> '+(state.test?'<button type="button" class="btn btn-line" id="secClean">Remover este teste</button>':''));$('#secAgenda').onclick=function(){closeModal();go('agenda');};var clean=$('#secClean');if(clean)clean.onclick=function(){clean.disabled=true;rpc('joice_lead_delete',{p_token:token,p_id:r.lead_id}).then(function(){say('Secretária','Registro de teste e consulta removidos.');ctrl('<button type="button" class="btn btn-solid" id="secAgain">Novo teste</button>');$('#secAgain').onclick=function(){$('#secTest').disabled=false;start();};refreshAll();}).catch(function(e){clean.disabled=false;error(e.message);});};}).catch(function(e){state.busy=false;error(e.message+' Confira a agenda antes de repetir o agendamento.');ctrl('<button type="button" class="btn btn-line" id="secCheck">Ver agenda</button> <button type="button" class="btn btn-line" id="secRetry">Consultar outros horários</button>');$('#secCheck').onclick=function(){closeModal();go('agenda');};$('#secRetry').onclick=askSlots;});}
+  };
+  start();
+}
+$('#secretaryOpen').onclick=openSecretary;
+$('#secretaryNav').onclick=openSecretary;
 
 /* ---------- início ---------- */
 rpc('joice_me',{p_token:token}).then(function(r){if(r)me=r;if(r&&r.must_change){location.replace('/painel/?next=crm');return}$('#app').hidden=false;go(location.hash.slice(1)||'hoje');getCfg();loadLeads()});
