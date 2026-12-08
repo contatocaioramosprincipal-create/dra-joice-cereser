@@ -225,25 +225,26 @@ function waLink(msg){var n=String(cfg.whatsapp||'').replace(/\D/g,'');if(!n)retu
 fetch('/api/config').then(function(r){return r.json()}).then(function(c){if(c){cfg.whatsapp=c.whatsapp||'';cfg.instagram=c.instagram||cfg.instagram}}).catch(function(){});
 
 /* login */
-function maskPhone(v){v=v.replace(/\D/g,'').slice(0,11);if(v.length>10)return '('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);if(v.length>6)return '('+v.slice(0,2)+') '+v.slice(2,6)+'-'+v.slice(6);if(v.length>2)return '('+v.slice(0,2)+') '+v.slice(2);return v}
+function maskPhone(v){v=v.replace(/\D/g,'');if(v.length>=12&&v.startsWith('55'))v=v.slice(2);v=v.slice(0,11);if(v.length>10)return '('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);if(v.length>6)return '('+v.slice(0,2)+') '+v.slice(2,6)+'-'+v.slice(6);if(v.length>2)return '('+v.slice(0,2)+') '+v.slice(2);return v}
 $('#lgTel').addEventListener('input',function(){this.value=maskPhone(this.value)});
 var qp=new URLSearchParams(location.search);if(qp.get('t')){$('#lgTel').value=maskPhone(qp.get('t'));qp.delete('t');history.replaceState(null,'',location.pathname+(qp.toString()?'?'+qp.toString():'')+location.hash)}
 function clearSession(){sessionGeneration++;ls('jc_fam',null);ft=null;D=null;kidSel=null;kidTab='cresc';devK={};$('#view').replaceChildren();$('#hdHello').textContent='Olá';$('#lgCode').value='';}
 function showLogin(){$('#app').hidden=true;$('#login').hidden=false}
 $('#lgF').onsubmit=function(e){e.preventDefault();var b=$('#lgBtn');b.disabled=true;b.textContent='Entrando…';$('#lgErr').textContent='';
-  rpc('joice_family_login',{p_phone:$('#lgTel').value,p_code:$('#lgCode').value}).then(function(r){ft=r.token;ls('jc_fam',ft);start()}).catch(function(er){$('#lgErr').textContent=er.message}).then(function(){b.disabled=false;b.textContent='Entrar'})};
+  rpc('joice_family_login',{p_phone:$('#lgTel').value,p_code:$('#lgCode').value}).then(function(r){if(!r||typeof r.token!=='string'||!r.token)throw new Error('Não foi possível iniciar a sessão.');clearSession();ft=r.token;ls('jc_fam',ft);start()}).catch(function(er){$('#lgErr').textContent=er.message}).then(function(){b.disabled=false;b.textContent='Entrar'})};
 
-function start(){var token=ft,generation=++sessionGeneration;if(!token)return;rpc('joice_family_me',{p_ftoken:token}).then(function(d){if(ft!==token||generation!==sessionGeneration)return;if(!d||!d.parent)throw new Error('Resposta inválida');D=d;$('#login').hidden=true;$('#app').hidden=false;
+function start(){var token=ft,generation=++sessionGeneration,wasOpen=!$('#app').hidden;if(!token)return;rpc('joice_family_me',{p_ftoken:token}).then(function(d){if(ft!==token||generation!==sessionGeneration)return;if(!d||!d.parent)throw new Error('Resposta inválida');D=d;$('#login').hidden=true;$('#app').hidden=false;
   var p=parts(new Date()),h=+p.hour,d0=dayObj(isoDay(new Date()));$('#hdDate').textContent=WD[d0.getUTCDay()].split('-')[0]+', '+d0.getUTCDate()+' de '+MES[d0.getUTCMonth()];
   $('#hdHello').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', '+first(d.parent&&d.parent.name);
-  if(!kidSel&&d.children&&d.children[0])kidSel=d.children[0].id;go(location.hash.slice(1)||'inicio')}).catch(function(e){if(generation!==sessionGeneration||ft!==token)return;showLogin();$('#lgErr').textContent='Não foi possível atualizar sua conta. Verifique a conexão ou entre novamente.'})}
+  if(!kidSel&&d.children&&d.children[0])kidSel=d.children[0].id;go(location.hash.slice(1)||'inicio')}).catch(function(e){if(generation!==sessionGeneration||ft!==token)return;if(wasOpen&&D){toast('Não foi possível atualizar. Os dados exibidos podem estar desatualizados.');var refresh=$('#refreshFamily');if(refresh)refresh.disabled=false;return}showLogin();$('#lgErr').textContent='Não foi possível atualizar sua conta. Verifique a conexão ou entre novamente.'})}
 function go(v){if(!/^(inicio|filhos|ler|equipe)$/.test(v))v='inicio';view=v;$$('#tabs button').forEach(function(b){if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});history.replaceState(null,'','#'+v);window.scrollTo(0,0);
   ({inicio:vInicio,filhos:vFilhos,ler:vLer,equipe:vEquipe})[v]()}
 $$('#tabs button').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
 
 /* ---------- início ---------- */
 function ics(a){function z(d){return new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
-  var s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Dra Joice Cereser//PT\r\nBEGIN:VEVENT\r\nUID:'+a.id+'@drajoice.com.br\r\nDTSTAMP:'+z(Date.now())+'\r\nDTSTART:'+z(a.starts_at)+'\r\nDTEND:'+z(a.ends_at)+'\r\nSUMMARY:Consulta com a Dra. Joice Cereser'+(a.child_name?' - '+a.child_name:'')+'\r\nLOCATION:Hospital São Luiz São Bernardo - Centro Médico Unidade Anchieta\\, Rua Frei Gaspar 941\\, São Bernardo do Campo\\, SP\r\nBEGIN:VALARM\r\nTRIGGER:-PT2H\r\nACTION:DISPLAY\r\nDESCRIPTION:Consulta com a Dra. Joice\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR';
+  function safeCalendarText(value){return String(value||'').replace(/\\/g,'\\\\').replace(/\r\n|\n|\r/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
+  var s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Dra Joice Cereser//PT\r\nBEGIN:VEVENT\r\nUID:'+a.id+'@drajoice.com.br\r\nDTSTAMP:'+z(Date.now())+'\r\nDTSTART:'+z(a.starts_at)+'\r\nDTEND:'+z(a.ends_at)+'\r\nSUMMARY:Consulta com a Dra. Joice Cereser'+(a.child_name?' - '+safeCalendarText(a.child_name):'')+'\r\nLOCATION:Hospital São Luiz São Bernardo - Centro Médico Unidade Anchieta\\, Rua Frei Gaspar 941\\, São Bernardo do Campo\\, SP\r\nBEGIN:VALARM\r\nTRIGGER:-PT2H\r\nACTION:DISPLAY\r\nDESCRIPTION:Consulta com a Dra. Joice\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR';
   var u=URL.createObjectURL(new Blob([s],{type:'text/calendar'})),l=document.createElement('a');l.href=u;l.download='consulta-dra-joice.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000)}
 function vInicio(){var v=$('#view'),nx=(D.next||[])[0],h='<div class="care-status"><span>Seu espaço de acompanhamento</span><button type="button" id="refreshFamily">Atualizar</button></div>';
   if(nx){h+='<div class="next fade"><div class="lb">Sua próxima consulta</div><div class="when">'+esc(cap(whenLong(nx.starts_at)))+'</div><div class="who">'+esc([nx.child_name,'Dra. Joice Cereser','São Bernardo do Campo, SP'].filter(Boolean).join(' · '))+'</div>'+
@@ -265,7 +266,7 @@ function vInicio(){var v=$('#view'),nx=(D.next||[])[0],h='<div class="care-statu
     h+='<div class="sect"><h2>Para observar em '+esc(first(c0.name))+'</h2><div class="obs"><div class="h">Próxima fase: '+pick.n+' '+pick.u+'</div><ul>'+its.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul><p class="note">Marcos da cartilha do CDC traduzida pela Sociedade Brasileira de Pediatria. Cada criança tem o seu ritmo; leve suas observações para a consulta.</p></div></div>'}
   v.innerHTML=h;
   $('#refreshFamily').onclick=function(){this.disabled=true;start()};
-  var cf=$('#cfBtn');if(cf)cf.onclick=function(){cf.disabled=true;rpc('joice_family_confirm',{p_ftoken:ft,p_appt:nx.id}).then(function(){nx.status='confirmado';toast('Presença confirmada. Até lá!');vInicio()}).catch(function(e){toast(e.message);cf.disabled=false})};
+  var cf=$('#cfBtn');if(cf)cf.onclick=function(){var token=ft;cf.disabled=true;rpc('joice_family_confirm',{p_ftoken:token,p_appt:nx.id}).then(function(){if(token!==ft)return;nx.status='confirmado';toast('Presença confirmada. Até lá!');if(view==='inicio')vInicio()}).catch(function(e){if(token===ft){toast(e.message);cf.disabled=false}})};
   var ib=$('#icsBtn');if(ib)ib.onclick=function(){ics(nx)};
   $$('[data-k]',v).forEach(function(b){b.onclick=function(){kidSel=b.dataset.k;kidTab='cresc';go('filhos')}});
   $$('[data-go]',v).forEach(function(b){b.onclick=function(){kidTab=b.dataset.go;go('filhos')}});
