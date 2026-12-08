@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <title>Dra. Joice · Família</title>
 <link rel="manifest" href="/familia/manifest.webmanifest">
 <meta name="theme-color" content="#5B5A3C">
@@ -147,6 +148,9 @@ h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.01em}
 .skel{background:linear-gradient(90deg,rgba(47,33,26,.05),rgba(47,33,26,.09),rgba(47,33,26,.05));background-size:200% 100%;animation:sk 1.2s infinite;border-radius:20px;height:180px}
 @keyframes sk{to{background-position:-200% 0}}
 .fade{animation:fd .35s ease both}@keyframes fd{from{opacity:0;transform:translateY(6px)}}
+
+/* Família V2: estados e controles acessíveis */
+.care-status{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--texto);font-size:13px;margin:0 0 10px}.care-status button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--oliva);cursor:pointer}.care-status button:disabled,.ans button:disabled{opacity:.55;cursor:wait}.ans button,.chips button,.ages button,.seg button{min-height:44px}.err:empty{min-height:0}.empty .btn{margin-top:12px}.note{color:#6E584A}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -173,7 +177,7 @@ h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.01em}
   <div class="lg-top"><div class="mono">JC</div><h1>O aplicativo da sua família no consultório</h1><p>Consultas, crescimento e desenvolvimento do seu filho, tudo em um só lugar, com a Dra. Joice Cereser.</p></div>
   <form class="lg-card" id="lgF">
     <label class="field"><span>Seu WhatsApp</span><input id="lgTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></label>
-    <label class="field"><span>Código de acesso</span><input id="lgCode" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" required></label>
+    <label class="field"><span>Código de acesso</span><input id="lgCode" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" minlength="6" pattern="[0-9]{6}" placeholder="••••••" required></label>
     <div class="err" id="lgErr" role="alert"></div>
     <button class="btn btn-p full" type="submit" id="lgBtn">Entrar</button>
     <p style="font-size:13px;color:var(--mudo);margin:14px 0 0;text-align:center">O código é enviado pela equipe da Dra. Joice no seu WhatsApp.</p>
@@ -184,15 +188,15 @@ h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.01em}
 <!-- APP -->
 <div id="app" hidden>
   <header class="hd"><div><div class="dt" id="hdDate"></div><h1 id="hdHello">Olá</h1></div><div class="mono">JC</div></header>
-  <main class="view" id="view"></main>
-  <nav class="tabbar" id="tabs">
+  <main class="view" id="view" tabindex="-1"></main>
+  <nav class="tabbar" id="tabs" aria-label="Navegação do aplicativo">
     <button data-v="inicio"><svg><use href="#i-home"/></svg>Início</button>
     <button data-v="filhos"><svg><use href="#i-kids"/></svg>Meus filhos</button>
     <button data-v="ler"><svg><use href="#i-book"/></svg>Para ler</button>
     <button data-v="equipe"><svg><use href="#i-chat"/></svg>Consultório</button>
   </nav>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
 <script>
@@ -201,9 +205,9 @@ h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.01em}
 var SB='https://phjhedoavxicpsvuxmls.supabase.co',KEY='sb_publishable_3luHSKJnQcijOLhelysNxA_bYwnqTB1',TZ='America/Sao_Paulo';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
-var ft=ls('jc_fam'),D=null,cfg={whatsapp:'',instagram:'dra.joicecereser'},view='inicio',kidSel=null,kidTab='cresc';
+var ft=ls('jc_fam'),sessionGeneration=0,D=null,cfg={whatsapp:'',instagram:'dra.joicecereser'},view='inicio',kidSel=null,kidTab='cresc';
 var ERR={acesso_invalido:'WhatsApp ou código não conferem. Peça um novo código à equipe.',muitas_tentativas:'Muitas tentativas. Aguarde 15 minutos.',sessao_invalida:'Sessão expirada.'};
-function rpc(fn,b){return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){return r.text().then(function(t){if(!r.ok){var m='';try{m=JSON.parse(t).message}catch(e){}if(m==='sessao_invalida'){ls('jc_fam',null);ft=null;showLogin()}throw new Error(ERR[m]||'Não foi possível agora. Tente de novo.')}return t?JSON.parse(t):null})})}
+function rpc(fn,b){return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){return r.text().then(function(t){if(!r.ok){var m='';try{m=JSON.parse(t).message}catch(e){}if(m==='sessao_invalida' && b && b.p_ftoken===ft){clearSession();showLogin();$('#lgErr').textContent=ERR[m]}throw new Error(ERR[m]||'Não foi possível agora. Tente de novo.')}return t?JSON.parse(t):null})})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2400)}
 function parts(d){var o={};new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date(d)).forEach(function(p){o[p.type]=p.value});if(o.hour==='24')o.hour='00';return o}
@@ -223,15 +227,16 @@ fetch('/api/config').then(function(r){return r.json()}).then(function(c){if(c){c
 /* login */
 function maskPhone(v){v=v.replace(/\D/g,'').slice(0,11);if(v.length>10)return '('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);if(v.length>6)return '('+v.slice(0,2)+') '+v.slice(2,6)+'-'+v.slice(6);if(v.length>2)return '('+v.slice(0,2)+') '+v.slice(2);return v}
 $('#lgTel').addEventListener('input',function(){this.value=maskPhone(this.value)});
-var qp=new URLSearchParams(location.search);if(qp.get('t'))$('#lgTel').value=maskPhone(qp.get('t'));
+var qp=new URLSearchParams(location.search);if(qp.get('t')){$('#lgTel').value=maskPhone(qp.get('t'));qp.delete('t');history.replaceState(null,'',location.pathname+(qp.toString()?'?'+qp.toString():'')+location.hash)}
+function clearSession(){sessionGeneration++;ls('jc_fam',null);ft=null;D=null;kidSel=null;kidTab='cresc';devK={};$('#view').replaceChildren();$('#hdHello').textContent='Olá';$('#lgCode').value='';}
 function showLogin(){$('#app').hidden=true;$('#login').hidden=false}
 $('#lgF').onsubmit=function(e){e.preventDefault();var b=$('#lgBtn');b.disabled=true;b.textContent='Entrando…';$('#lgErr').textContent='';
   rpc('joice_family_login',{p_phone:$('#lgTel').value,p_code:$('#lgCode').value}).then(function(r){ft=r.token;ls('jc_fam',ft);start()}).catch(function(er){$('#lgErr').textContent=er.message}).then(function(){b.disabled=false;b.textContent='Entrar'})};
 
-function start(){rpc('joice_family_me',{p_ftoken:ft}).then(function(d){D=d;$('#login').hidden=true;$('#app').hidden=false;
+function start(){var token=ft,generation=++sessionGeneration;if(!token)return;rpc('joice_family_me',{p_ftoken:token}).then(function(d){if(ft!==token||generation!==sessionGeneration)return;if(!d||!d.parent)throw new Error('Resposta inválida');D=d;$('#login').hidden=true;$('#app').hidden=false;
   var p=parts(new Date()),h=+p.hour,d0=dayObj(isoDay(new Date()));$('#hdDate').textContent=WD[d0.getUTCDay()].split('-')[0]+', '+d0.getUTCDate()+' de '+MES[d0.getUTCMonth()];
   $('#hdHello').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', '+first(d.parent&&d.parent.name);
-  if(!kidSel&&d.children&&d.children[0])kidSel=d.children[0].id;go(location.hash.slice(1)||'inicio')}).catch(function(){showLogin()})}
+  if(!kidSel&&d.children&&d.children[0])kidSel=d.children[0].id;go(location.hash.slice(1)||'inicio')}).catch(function(e){if(generation!==sessionGeneration||ft!==token)return;showLogin();$('#lgErr').textContent='Não foi possível atualizar sua conta. Verifique a conexão ou entre novamente.'})}
 function go(v){if(!/^(inicio|filhos|ler|equipe)$/.test(v))v='inicio';view=v;$$('#tabs button').forEach(function(b){if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});history.replaceState(null,'','#'+v);window.scrollTo(0,0);
   ({inicio:vInicio,filhos:vFilhos,ler:vLer,equipe:vEquipe})[v]()}
 $$('#tabs button').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
@@ -240,7 +245,7 @@ $$('#tabs button').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
 function ics(a){function z(d){return new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
   var s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Dra Joice Cereser//PT\r\nBEGIN:VEVENT\r\nUID:'+a.id+'@drajoice.com.br\r\nDTSTAMP:'+z(Date.now())+'\r\nDTSTART:'+z(a.starts_at)+'\r\nDTEND:'+z(a.ends_at)+'\r\nSUMMARY:Consulta com a Dra. Joice Cereser'+(a.child_name?' - '+a.child_name:'')+'\r\nLOCATION:Hospital São Luiz São Bernardo - Centro Médico Unidade Anchieta\\, Rua Frei Gaspar 941\\, São Bernardo do Campo\\, SP\r\nBEGIN:VALARM\r\nTRIGGER:-PT2H\r\nACTION:DISPLAY\r\nDESCRIPTION:Consulta com a Dra. Joice\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR';
   var u=URL.createObjectURL(new Blob([s],{type:'text/calendar'})),l=document.createElement('a');l.href=u;l.download='consulta-dra-joice.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000)}
-function vInicio(){var v=$('#view'),nx=(D.next||[])[0],h='';
+function vInicio(){var v=$('#view'),nx=(D.next||[])[0],h='<div class="care-status"><span>Seu espaço de acompanhamento</span><button type="button" id="refreshFamily">Atualizar</button></div>';
   if(nx){h+='<div class="next fade"><div class="lb">Sua próxima consulta</div><div class="when">'+esc(cap(whenLong(nx.starts_at)))+'</div><div class="who">'+esc([nx.child_name,'Dra. Joice Cereser','São Bernardo do Campo, SP'].filter(Boolean).join(' · '))+'</div>'+
     (nx.status==='confirmado'?'<span class="st ok"><svg width="14" height="14"><use href="#i-check"/></svg>Presença confirmada</span>':'<span class="st">Aguardando sua confirmação</span>')+
     '<div class="acts">'+(nx.status==='pendente'?'<button class="btn wide" id="cfBtn"><svg><use href="#i-check"/></svg>Confirmar presença</button>':'')+'<button class="btn btn-w" id="icsBtn"><svg><use href="#i-cal"/></svg>No calendário</button><a class="btn btn-w" target="_blank" rel="noopener" href="'+waLink('Olá! Sou '+D.parent.name+' e preciso remarcar a consulta de '+whenLong(nx.starts_at)+'.')+'">Remarcar</a></div></div>'}
@@ -259,6 +264,7 @@ function vInicio(){var v=$('#view'),nx=(D.next||[])[0],h='';
     var its=[].concat(pick.i.soc.slice(0,1),pick.i.lin.slice(0,2),pick.i.mov.slice(0,1));
     h+='<div class="sect"><h2>Para observar em '+esc(first(c0.name))+'</h2><div class="obs"><div class="h">Próxima fase: '+pick.n+' '+pick.u+'</div><ul>'+its.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul><p class="note">Marcos da cartilha do CDC traduzida pela Sociedade Brasileira de Pediatria. Cada criança tem o seu ritmo; leve suas observações para a consulta.</p></div></div>'}
   v.innerHTML=h;
+  $('#refreshFamily').onclick=function(){this.disabled=true;start()};
   var cf=$('#cfBtn');if(cf)cf.onclick=function(){cf.disabled=true;rpc('joice_family_confirm',{p_ftoken:ft,p_appt:nx.id}).then(function(){nx.status='confirmado';toast('Presença confirmada. Até lá!');vInicio()}).catch(function(e){toast(e.message);cf.disabled=false})};
   var ib=$('#icsBtn');if(ib)ib.onclick=function(){ics(nx)};
   $$('[data-k]',v).forEach(function(b){b.onclick=function(){kidSel=b.dataset.k;kidTab='cresc';go('filhos')}});
@@ -278,16 +284,16 @@ function vFilhos(){var v=$('#view'),kids=D.children||[];
   $$('.seg button',v).forEach(function(b){b.onclick=function(){kidTab=b.dataset.t;vFilhos()}});
   if(kidTab==='cresc')growth(c);else dev(c);
 }
-function growth(c){var b=$('#kidBody');
+function growth(c){var b=$('#kidBody');b.innerHTML='<div class="empty" role="status">Carregando curvas…</div>';
   if(!c.birth_date||!c.sex){b.innerHTML='<div class="empty">A curva aparece depois que a equipe completar a ficha na consulta.</div>';return}
-  loadWho().then(function(){var G=c.growth||[],age=ageMonths(c.birth_date);
+  loadWho().then(function(){if(!b.isConnected||kidSel!==c.id||kidTab!=='cresc')return;var G=c.growth||[],age=ageMonths(c.birth_date);if(!WHO['wfa_'+c.sex]||!WHO['lhfa_'+c.sex]||!WHO['hcfa_'+c.sex])throw new Error('Referência indisponível');
     if(!G.length){b.innerHTML='<div class="empty">As medidas de peso, altura e perímetro cefálico são lançadas pela Dra. Joice nas consultas. Elas aparecem aqui, na curva da OMS.</div>';return}
     b.innerHTML='<div class="gc" id="gW"></div><div class="gc" id="gH"></div><div class="gc" id="gC"></div><p class="note">Curvas da Organização Mundial da Saúde, as mesmas da Caderneta da Criança. A faixa verde mostra o intervalo esperado para a maioria das crianças. As medidas são registradas pela Dra. Joice nas consultas; dúvidas sobre elas, converse na próxima consulta.</p>';
-    var pts=function(k){return G.filter(function(g){return g[k]!=null}).map(function(g){return {m:ageMonths(c.birth_date,g.measured_on),v:+g[k],d:g.measured_on}}).filter(function(p){return p.m>=0&&p.m<=60})};
-    gChart($('#gW'),WHO['wfa_'+c.sex],pts('weight_kg'),'Peso','kg',age);
-    gChart($('#gH'),WHO['lhfa_'+c.sex],pts('height_cm'),age<24?'Comprimento':'Altura','cm',age);
-    gChart($('#gC'),WHO['hcfa_'+c.sex],pts('head_cm'),'Perímetro cefálico','cm',age);
-  })}
+    var pts=function(k){return G.filter(function(g){return g[k]!=null}).map(function(g){return {m:ageMonths(c.birth_date,g.measured_on),v:+g[k],d:g.measured_on}}).filter(function(p){return Number.isFinite(p.v)&&p.v>0&&p.m>=0&&p.m<=60}).sort(function(a,b){return a.m-b.m})};
+    gChart($('#gW',b),WHO['wfa_'+c.sex],pts('weight_kg'),'Peso','kg',age);
+    gChart($('#gH',b),WHO['lhfa_'+c.sex],pts('height_cm'),age<24?'Comprimento':'Altura','cm',age);
+    gChart($('#gC',b),WHO['hcfa_'+c.sex],pts('head_cm'),'Perímetro cefálico','cm',age);
+  }).catch(function(){if(!b.isConnected)return;b.innerHTML='<div class="empty" role="status">Não foi possível carregar as curvas agora. <button type="button" class="btn btn-l full" id="retryGrowth">Tentar novamente</button></div>';$('#retryGrowth',b).onclick=function(){growth(c)}})}
 var devK={};
 function dev(c){var b=$('#kidBody'),ans=c.milestones||{},age=c.birth_date?ageMonths(c.birth_date):null;
   if(!devK[c.id]){var pick=M[0];if(age!=null)M.forEach(function(a){if(a.m<=age+0.1)pick=a});devK[c.id]=pick.k}
@@ -300,8 +306,8 @@ function dev(c){var b=$('#kidBody'),ans=c.milestones||{},age=c.birth_date?ageMon
   h+='<p class="note">O que você marcar aqui aparece para a Dra. Joice na ficha do seu filho, para conversarem na consulta. Não é um diagnóstico: cada criança tem o seu ritmo.</p>';
   b.innerHTML=h;
   $$('.ages button',b).forEach(function(x){x.onclick=function(){devK[c.id]=x.dataset.k;dev(c)}});
-  $$('.ans',b).forEach(function(g){g.onclick=function(e){var bt=e.target.closest('button');if(!bt)return;var k=g.dataset.k,v=ans[k]===bt.dataset.v?'':bt.dataset.v,it={};it[k]=v;
-    rpc('joice_family_milestone',{p_ftoken:ft,p_child:c.id,p_age:sel.k,p_items:it}).then(function(){if(v)ans[k]=v;else delete ans[k];c.milestones=ans;dev(c)}).catch(function(er){toast(er.message)})}});
+  $$('.ans',b).forEach(function(g){g.onclick=function(e){var bt=e.target.closest('button');if(!bt||g.dataset.saving)return;g.dataset.saving='1';$('button',g).forEach(function(x){x.disabled=true});var k=g.dataset.k,v=ans[k]===bt.dataset.v?'':bt.dataset.v,it={};it[k]=v;var token=ft;
+    rpc('joice_family_milestone',{p_ftoken:ft,p_child:c.id,p_age:sel.k,p_items:it}).then(function(){if(token!==ft)return;if(v)ans[k]=v;else delete ans[k];c.milestones=ans;if(g.isConnected&&kidSel===c.id&&kidTab==='dev')dev(c);toast('Observação salva')}).catch(function(er){if(token===ft)toast(er.message)}).finally(function(){delete g.dataset.saving;$('button',g).forEach(function(x){x.disabled=false})})}});
 }
 
 /* ---------- para ler ---------- */
@@ -316,13 +322,13 @@ function vEquipe(){$('#view').innerHTML='<div class="doc fade" style="margin-top
   '<button data-agendar><svg><use href="#i-cal"/></svg><span>Pedir uma nova consulta<small>Escolha o melhor dia e período</small></span></button>'+
   '<a target="_blank" rel="noopener" href="https://www.instagram.com/'+esc(cfg.instagram)+'/"><svg><use href="#i-ig"/></svg><span>Instagram<small>@'+esc(cfg.instagram)+'</small></span></a>'+
   '<a target="_blank" rel="noopener" href="/"><svg><use href="#i-pin"/></svg><span>São Bernardo do Campo · Em breve em Tatuí<small>drajoice.com.br</small></span></a></div>'+
-  '<div class="list"><button id="outBtn"><svg><use href="#i-out"/></svg><span>Sair do aplicativo</span></button></div>'+
-  '<p class="note" style="text-align:center">Seus dados ficam protegidos e só a equipe da Dra. Joice tem acesso. <a href="/privacidade" style="color:var(--caramelo)">Privacidade</a></p>';
-  $('#outBtn').onclick=function(){if(!confirm('Sair do aplicativo?'))return;rpc('joice_family_logout',{p_ftoken:ft}).catch(function(){});ls('jc_fam',null);ft=null;showLogin()}}
+  '<div class="obs" style="margin-top:16px"><div class="h">Precisa de atendimento urgente?</div><p>Este aplicativo não é monitorado em tempo real e não substitui atendimento de urgência. Em uma emergência, procure atendimento presencial ou ligue 192 (SAMU).</p></div><div class="list"><button id="outBtn"><svg><use href="#i-out"/></svg><span>Sair do aplicativo</span></button></div>'+
+  '<p class="note" style="text-align:center">Use o aplicativo para acompanhar as informações compartilhadas pela equipe. Em dispositivo compartilhado, saia ao terminar. <a href="/privacidade" style="color:var(--caramelo)">Privacidade</a></p>';
+  $('#outBtn').onclick=function(){if(!confirm('Sair do aplicativo?'))return;var token=ft;clearSession();showLogin();rpc('joice_family_logout',{p_ftoken:token}).catch(function(){toast('Sessão encerrada neste dispositivo. Não foi possível confirmar a revogação no servidor.')})}}
 
 
 /* curvas */
-var WHO=null;function loadWho(){return WHO?Promise.resolve(WHO):fetch('/crm/who.json').then(function(r){return r.json()}).then(function(d){WHO=d})}
+var WHO=null;function loadWho(){return WHO?Promise.resolve(WHO):fetch('/crm/who.json').then(function(r){if(!r.ok)throw new Error('Curvas indisponíveis');return r.json()}).then(function(d){WHO=d})}
 var M=[
 {k:'2m',n:'2',u:'meses',m:2,i:{soc:['Acalma-se quando você conversa com ele ou o pega no colo','Olha para o seu rosto','Parece feliz em ver você chegando perto','Sorri quando você fala ou sorri para ele'],lin:['Faz outros sons além do choro','Reage a sons altos'],cog:['Acompanha você com o olhar enquanto você se move','Olha para um brinquedo por alguns segundos'],mov:['Mantém a cabeça erguida quando está de bruços','Mexe os dois braços e as duas pernas','Abre as mãos por alguns instantes']}},
 {k:'4m',n:'4',u:'meses',m:4,i:{soc:['Sorri sozinho para chamar sua atenção','Dá risadinhas quando você tenta fazê-lo rir','Olha para você, se mexe ou faz sons para chamar ou manter sua atenção'],lin:['Faz sons como "oooo" e "aahh"','Faz sons quando você conversa com ele','Vira a cabeça na direção da sua voz'],cog:['Quando está com fome, abre a boca ao ver o peito ou a mamadeira','Olha para as próprias mãos com interesse'],mov:['Mantém a cabeça firme, sem apoio, quando está no colo','Segura um brinquedo colocado na mão dele','Usa os braços para balançar brinquedos','Leva as mãos à boca','De bruços, se apoia nos cotovelos ou antebraços e levanta o tronco']}},
