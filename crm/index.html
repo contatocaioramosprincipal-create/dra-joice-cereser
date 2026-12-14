@@ -539,6 +539,49 @@ aside .axis{color:#A8957F!important;letter-spacing:.18em!important}
 @media(max-width:600px){.modal:has(.jc-chat){padding:0}.mbox:has(.jc-chat){width:100%;border-radius:0}.jc-chat{height:100dvh}.jc-chat-header{padding:14px 15px}.jc-chat-header h2{font-size:22px}.jc-chat-notice{padding:9px 15px}.jc-chat-log{padding:16px 13px}.jc-chat-msg{max-width:92%}.jc-chat-footer{padding:10px 12px max(10px,env(safe-area-inset-bottom))}.jc-chat-meta{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.jc-chat-log{scroll-behavior:auto}}
 
+
+/* ---------- Central de Atendimento (espelho do WhatsApp) ---------- */
+.wa-wrap{display:grid;grid-template-columns:350px 1fr;gap:18px;align-items:start}
+.wa-panel{background:var(--papel);border:1px solid var(--linha);border-radius:24px;overflow:hidden}
+.wa-search{padding:14px;border-bottom:1px solid var(--linha)}
+.wa-search input{width:100%;padding:11px 14px;border:1px solid var(--linha);border-radius:999px;background:var(--linho);font:400 14px var(--body);color:var(--cafe)}
+.wa-chips{display:flex;gap:7px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--linha)}
+.wa-chip{border:1px solid var(--linha);background:transparent;border-radius:999px;padding:6px 12px;font:500 12px var(--body);color:var(--texto);cursor:pointer}
+.wa-chip[aria-pressed="true"]{background:var(--caramelo);color:#fff;border-color:var(--caramelo)}
+.wa-chip b{font-weight:700}
+.wa-list{max-height:calc(100vh - 340px);min-height:180px;overflow:auto}
+.wa-item{display:flex;gap:11px;width:100%;text-align:left;padding:13px 14px;border:0;border-bottom:1px solid var(--linha);background:transparent;cursor:pointer;font:300 14px var(--body);color:var(--cafe)}
+.wa-item:hover{background:rgba(162,107,68,.06)}
+.wa-item[aria-current="true"]{background:rgba(162,107,68,.13)}
+.wa-av{width:42px;height:42px;flex:none;border-radius:50%;background:var(--salvia);color:var(--oliva);display:grid;place-items:center;font:600 14px var(--body)}
+.wa-item .wm{flex:1;min-width:0}
+.wa-item .wt{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.wa-item .wn{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-item .wh{font-size:11.5px;color:var(--mudo);flex:none}
+.wa-item .wp{display:block;color:var(--mudo);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.wa-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.wa-tag{font:600 10.5px var(--body);letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:var(--linho);color:var(--texto)}
+.wa-tag.hum{background:#F3D9D2;color:#9B3B2E}
+.wa-tag.agd{background:#F0E4CE;color:#7A5518}
+.wa-tag.stg{background:var(--salvia);color:var(--oliva)}
+.wa-thread{display:flex;flex-direction:column;min-height:420px}
+.wa-th{padding:16px 20px;border-bottom:1px solid var(--linha);display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.wa-th h2{font-size:25px}
+.wa-th .sub{color:var(--mudo);font-size:13.5px;margin-top:3px}
+.wa-ctx{padding:14px 20px;border-bottom:1px solid var(--linha);background:var(--linho)}
+.wa-ctx h3{font:500 11px var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--caramelo);margin-bottom:8px}
+.wa-appt{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px 18px;margin-top:10px}
+.wa-appt div span{display:block;font:500 10.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mudo)}
+.wa-appt div b{font-weight:500}
+.wa-msgs{flex:1;overflow:auto;padding:18px 20px;display:flex;flex-direction:column;gap:9px;max-height:calc(100vh - 380px);min-height:220px}
+.wa-msg{max-width:78%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.wa-msg .who{display:block;font:600 10.5px var(--body);letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:3px}
+.wa-msg .when{display:block;font-size:11px;opacity:.6;margin-top:4px;text-align:right}
+.wa-msg.in{align-self:flex-start;background:#fff;border:1px solid var(--linha);border-bottom-left-radius:5px}
+.wa-msg.out{align-self:flex-end;background:#E4EBD8;border-bottom-right-radius:5px}
+.wa-note{padding:12px 20px;border-top:1px solid var(--linha);color:var(--mudo);font-size:12.5px;background:var(--linho)}
+.wa-empty{padding:34px 20px;text-align:center;color:var(--mudo)}
+@media(max-width:900px){.wa-wrap{grid-template-columns:1fr}.wa-list{max-height:330px}.wa-msgs{max-height:none}}
 </style>
 </head>
 <body>
@@ -570,6 +613,7 @@ aside .axis{color:#A8957F!important;letter-spacing:.18em!important}
     <button data-v="funil"><svg><use href="#i-board"/></svg>Funil<span class="badge" data-badge hidden></span></button>
     <button data-v="agenda"><svg><use href="#i-cal"/></svg>Agenda</button>
     <button data-v="contatos"><svg><use href="#i-users"/></svg>Contatos</button>
+    <button data-v="atendimento"><svg><use href="#i-wa"/></svg>Atendimento</button>
     <button data-v="horarios"><svg><use href="#i-clock"/></svg>Horários no site</button>
     <button data-v="plano"><svg><use href="#i-plan"/></svg>Planejamento</button>
     <button data-v="app"><svg><use href="#i-phone"/></svg>Baixar no celular</button>
@@ -707,12 +751,33 @@ aside .axis{color:#A8957F!important;letter-spacing:.18em!important}
       <div class="card"><h2>Como o site <em>vai mostrar</em></h2><p class="hint">Próximos horários livres, já descontando as consultas e os bloqueios da agenda.</p><div class="prev" id="prev2"></div></div>
     </div>
   </section>
+
+  <!-- ATENDIMENTO (Central de Atendimento — espelho do WhatsApp) -->
+  <section class="page" id="v-atendimento" hidden>
+    <div class="top"><div><div class="s">WhatsApp da clínica</div><h1>Central de <em>Atendimento</em></h1><p class="hint">As conversas do WhatsApp da clínica, espelhadas aqui em tempo real. A lista se atualiza sozinha.</p></div></div>
+    <div class="wa-wrap">
+      <div class="wa-panel">
+        <div class="wa-search"><input id="waQ" type="search" placeholder="Buscar nome, número ou mensagem…" autocomplete="off" aria-label="Buscar conversas"></div>
+        <div class="wa-chips" id="waChips" role="group" aria-label="Filtros de conversas">
+          <button type="button" class="wa-chip" data-wf="todas" aria-pressed="true">Todas <b data-wc="todas"></b></button>
+          <button type="button" class="wa-chip" data-wf="equipe" aria-pressed="false">Precisam da equipe <b data-wc="equipe"></b></button>
+          <button type="button" class="wa-chip" data-wf="agendamento" aria-pressed="false">Pedido de agendamento <b data-wc="agendamento"></b></button>
+          <button type="button" class="wa-chip" data-wf="pendentes" aria-pressed="false">Pendentes <b data-wc="pendentes"></b></button>
+        </div>
+        <div class="wa-list" id="waList"><div class="wa-empty">Carregando conversas…</div></div>
+      </div>
+      <div class="wa-panel wa-thread" id="waThread">
+        <div class="wa-empty">Selecione uma conversa na lista para ver as mensagens.</div>
+      </div>
+    </div>
+  </section>
 </main>
 <nav class="mnav" id="mnav">
   <button data-v="hoje"><svg><use href="#i-home"/></svg>Hoje</button>
   <button data-v="funil"><svg><use href="#i-board"/></svg>Funil</button>
   <button data-v="agenda"><svg><use href="#i-cal"/></svg>Agenda</button>
   <button data-v="contatos"><svg><use href="#i-users"/></svg>Contatos</button>
+  <button data-v="atendimento"><svg><use href="#i-wa"/></svg>Atendimento</button>
   <button data-v="horarios"><svg><use href="#i-clock"/></svg>Horários</button>
   <button data-v="plano"><svg><use href="#i-plan"/></svg>Planos</button>
   <button data-v="app"><svg><use href="#i-phone"/></svg>Celular</button>
@@ -763,8 +828,8 @@ var leads=[],agCfg=null,cur='funil';
 var waFlags={};
 
 /* ---------- navegação ---------- */
-function go(v){if(!/^(hoje|funil|agenda|contatos|horarios|plano|app|site)$/.test(v))v='hoje';cur=v;$$('[id^="v-"]').forEach(function(p){p.hidden=p.id!=='v-'+v});$$('#nav button,#mnav button').forEach(function(b){if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});history.replaceState(null,'','#'+v);
-  if(v==='funil'||v==='contatos')loadLeads();if(v==='agenda')loadCal();if(v==='horarios')loadAg();if(v==='hoje')loadHoje();if(v==='app')appView();if(v==='site'){var f=$('#siteFrame');if(!f.getAttribute('src'))f.src='/painel/?embed=crm#geral'}}
+function go(v){if(!/^(hoje|funil|agenda|contatos|atendimento|horarios|plano|app|site)$/.test(v))v='hoje';cur=v;$$('[id^="v-"]').forEach(function(p){p.hidden=p.id!=='v-'+v});$$('#nav button,#mnav button').forEach(function(b){if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});history.replaceState(null,'','#'+v);
+  if(v==='funil'||v==='contatos')loadLeads();if(v==='agenda')loadCal();if(v==='horarios')loadAg();if(v==='hoje')loadHoje();if(v==='app')appView();if(v==='atendimento')loadWaInbox();if(v==='site'){var f=$('#siteFrame');if(!f.getAttribute('src'))f.src='/painel/?embed=crm#geral'}}
 $$('#nav button[data-v],#mnav button[data-v]').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
 $$('[data-site-tab]').forEach(function(b){b.onclick=function(){var tab=b.dataset.siteTab;$$('[data-site-tab]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});$('#siteFrame').contentWindow.location.hash=tab}});
 $('#logout').onclick=function(){rpc('joice_logout',{p_token:token}).catch(function(){});try{localStorage.removeItem('jc_token')}catch(e){}location.href='/painel/'};
@@ -859,6 +924,72 @@ function loadWaConv(id){
     el.innerHTML=h;
   }).catch(function(){var el=$('#dWa');if(el)el.innerHTML='<p class="hint">Não foi possível carregar a conversa agora.</p>'});
 }
+
+
+/* ---------- Central de Atendimento (espelho do WhatsApp) ---------- */
+var waInbox=[],waFilter='todas',waSel=null;
+function waPending(c){return !!(c.needs_human||c.last_direction==='in')}
+function waMatchF(c){if(waFilter==='equipe')return !!c.needs_human;if(waFilter==='agendamento')return !!c.has_appointment_request;if(waFilter==='pendentes')return waPending(c);return true}
+function waCounts(){var n={todas:waInbox.length,equipe:0,agendamento:0,pendentes:0};waInbox.forEach(function(c){if(c.needs_human)n.equipe++;if(c.has_appointment_request)n.agendamento++;if(waPending(c))n.pendentes++});return n}
+function loadWaInbox(){
+  return rpc('joice_wa_inbox',{p_token:token}).then(function(r){
+    waInbox=r||[];renderWaList();
+    if(waSel){var c=waInbox.filter(function(x){return x.lead_id===waSel})[0];if(c)renderWaThread(c)}
+  }).catch(function(){var el=$('#waList');if(el&&!waInbox.length)el.innerHTML='<div class="wa-empty">Não foi possível carregar as conversas agora.</div>'});
+}
+function renderWaList(){
+  var qEl=$('#waQ'),q=(qEl?qEl.value:'').toLowerCase(),n=waCounts();
+  $$('#waChips [data-wc]').forEach(function(b){b.textContent=n[b.dataset.wc]||''});
+  var list=waInbox.filter(function(c){if(!waMatchF(c))return false;if(!q)return true;return [c.lead_name,c.push_name,c.phone,c.last_body].join(' ').toLowerCase().indexOf(q)>-1});
+  var el=$('#waList');if(!el)return;
+  if(!list.length){el.innerHTML='<div class="wa-empty">Nenhuma conversa por aqui ainda.</div>';return}
+  el.innerHTML=list.map(function(c){
+    var nm=c.lead_name||c.push_name||fmtPhone(c.phone);
+    var prev=(c.last_direction==='out'?'Clínica: ':'')+(c.last_body||'');
+    var tags='';
+    if(c.needs_human)tags+='<span class="wa-tag hum">Precisa de humano</span>';
+    if(c.has_appointment_request)tags+='<span class="wa-tag agd">Pedido de agendamento</span>';
+    if(c.lead_status)tags+='<span class="wa-tag stg">'+esc(STL[c.lead_status]||c.lead_status)+'</span>';
+    return '<button type="button" class="wa-item" data-wlead="'+(c.lead_id||'')+'" aria-current="'+String(waSel===c.lead_id)+'"><span class="wa-av">'+esc(ini(nm))+'</span><span class="wm"><span class="wt"><span class="wn">'+esc(nm)+'</span><span class="wh">'+(c.last_message_at?ago(c.last_message_at):'')+'</span></span><span class="wp">'+esc(prev)+'</span>'+(tags?'<span class="wa-tags">'+tags+'</span>':'')+'</span></button>';
+  }).join('');
+  $$('#waList [data-wlead]').forEach(function(b){b.onclick=function(){if(!b.dataset.wlead)return;waSel=b.dataset.wlead;renderWaList();var c=waInbox.filter(function(x){return x.lead_id===waSel})[0];if(c)renderWaThread(c)}});
+}
+function renderWaThread(c){
+  var el=$('#waThread');if(!el)return;
+  var nm=c.lead_name||c.push_name||fmtPhone(c.phone);
+  var h='<div class="wa-th"><div><h2>'+esc(nm)+'</h2><div class="sub">'+esc(fmtPhone(c.phone))+(c.lead_status?' · etapa do funil: '+esc(STL[c.lead_status]||c.lead_status):'')+'</div>'+
+    (c.needs_human?'<p class="hint" style="color:#9B3B2E;font-weight:600;margin-top:6px">⚠ Precisa de humano'+(c.human_reason?': '+esc(c.human_reason):'')+'</p>':'')+'</div>'+
+    (c.lead_id?'<button class="btn btn-line" id="waOpenLead" type="button">Abrir lead</button>':'')+'</div>';
+  var a=c.appointment_request;
+  if(c.summary||a){
+    h+='<div class="wa-ctx"><h3>Resumo da conversa</h3>';
+    if(c.summary)h+='<p style="margin:0">'+esc(c.summary)+'</p>';
+    if(a){
+      var F=[['guardianName','Responsável'],['childName','Criança'],['childAge','Idade'],['reason','Motivo'],['preferredPeriod','Período preferido']];
+      var cells=F.filter(function(f){return a[f[0]]}).map(function(f){return '<div><span>'+f[1]+'</span><b>'+esc(a[f[0]])+'</b></div>'}).join('');
+      if(a.isFirstConsultation!=null)cells+='<div><span>Primeira consulta</span><b>'+(a.isFirstConsultation?'Sim':'Não')+'</b></div>';
+      if(cells)h+='<div class="wa-appt">'+cells+'</div>';
+    }
+    h+='</div>';
+  }
+  h+='<div class="wa-msgs" id="waMsgs"><div class="wa-empty">Carregando mensagens…</div></div>';
+  h+='<div class="wa-note">Tela de leitura: as respostas automáticas da IA passam a aparecer aqui quando o atendimento no WhatsApp for ativado.</div>';
+  el.innerHTML=h;
+  var ob=$('#waOpenLead');if(ob)ob.onclick=function(){openLead(c.lead_id)};
+  if(!c.lead_id){var b0=$('#waMsgs');if(b0)b0.innerHTML='<div class="wa-empty">Conversa sem lead vinculado.</div>';return}
+  rpc('joice_wa_conversation',{p_token:token,p_lead_id:c.lead_id}).then(function(d){
+    var box=$('#waMsgs');if(!box||waSel!==c.lead_id)return;
+    if(!d||!d.messages||!d.messages.length){box.innerHTML='<div class="wa-empty">Nenhuma mensagem registrada nesta conversa.</div>';return}
+    box.innerHTML=d.messages.map(function(m){
+      var when=new Date(m.ts).toLocaleString('pt-BR',{timeZone:TZ,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+      return '<div class="wa-msg '+(m.direction==='out'?'out':'in')+'"><span class="who">'+(m.direction==='out'?'Clínica (IA)':'Família')+'</span>'+esc(m.body||'')+'<span class="when">'+when+'</span></div>';
+    }).join('');
+    box.scrollTop=box.scrollHeight;
+  }).catch(function(){var box=$('#waMsgs');if(box)box.innerHTML='<div class="wa-empty">Não foi possível carregar as mensagens agora.</div>'});
+}
+$$('#waChips [data-wf]').forEach(function(b){b.onclick=function(){waFilter=b.dataset.wf;$$('#waChips [data-wf]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});renderWaList()}});
+var waQEl=$('#waQ');if(waQEl)waQEl.addEventListener('input',renderWaList);
+setInterval(function(){if(cur==='atendimento'&&document.visibilityState==='visible'&&!dr.classList.contains('on')&&$('#modal').hidden)loadWaInbox()},60000);
 
 /* ---------- novo contato ---------- */
 function newLead(){
