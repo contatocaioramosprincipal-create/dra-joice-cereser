@@ -169,6 +169,12 @@ h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.01em}
 .lg-portrait{width:100%;height:210px;object-fit:cover;object-position:50% 35%;border-radius:100px 100px 18px 18px;display:block}
 .lg-panel{display:flex;flex-direction:column;justify-content:center;padding:44px clamp(26px,5vw,66px);gap:22px}.lg-kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#795437;font-weight:600}.lg-panel h2{font:600 40px/1.12 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em;margin:8px 0 10px}.lg-panel p{color:#69554a;margin:0;font-size:15px;line-height:1.6}
 .lg-card{margin:0;padding:0;box-shadow:none;background:none;border-radius:0}.field{margin:0 0 18px}.field span{color:#46372c;font-size:13px;text-transform:none;letter-spacing:0;margin-bottom:8px}.field input{background:#faf7f1;border-color:#d9cbb9;min-height:56px;border-radius:12px}.code{text-align:left;letter-spacing:.28em}.lg-card .btn-p{min-height:54px;background:#5b5a3c;font-size:16px;border-radius:12px}.lg-help{display:block;text-align:center;margin-top:16px;color:#5b5a3c;font-size:14px;font-weight:500;cursor:pointer;background:none;border:0;text-decoration:underline;width:100%;padding:10px}.lg-foot{padding:18px 0 0;border-top:1px solid #e6dacb;text-align:left;font-size:14px;color:#69554a}.lg-foot a{color:#5b5a3c}.lg-privacy{font-size:12px!important;color:#69554a!important}.lg-privacy a{text-decoration:underline}.lg-card .err:empty{min-height:0;margin:0}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#f1e9dc;border:1px solid #e6dacb;padding:4px;border-radius:14px;margin:0 0 20px}
+.auth-tabs button{border:0;background:none;padding:12px 8px;border-radius:10px;cursor:pointer;font:500 14.5px/1 "Jost";color:#69554a}
+.auth-tabs button[aria-pressed="true"]{background:#5b5a3c;color:#fff}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:2px 0 16px;font-size:13.5px;line-height:1.5;color:#69554a;cursor:pointer}
+.consent input{width:20px;height:20px;margin:1px 0 0;accent-color:#5b5a3c;flex:none}
+.su-note{font-size:13px;color:#8A7566;margin:12px 0 0;text-align:center;line-height:1.5}
 @media(max-width:720px){.shell:has(#login:not([hidden])){padding:0;display:block}#login{display:flex;flex-direction:column;border:0;border-radius:0;min-height:100dvh}.lg-top{min-height:0;padding:calc(24px + env(safe-area-inset-top,0px)) 24px 28px;gap:18px}.lg-top h1{font-size:32px}.lg-top p{font-size:14px}.lg-portrait{display:none}.lg-panel{padding:28px 24px 36px;gap:20px}.lg-panel h2{font-size:30px}.lg-brand b{font-size:23px}}
 @media(min-width:721px){#login{min-height:0}}
 </style>
@@ -198,20 +204,33 @@ h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.01em}
   <div class="lg-top"><div class="lg-brand"><svg aria-hidden="true"><use href="#i-bear"/></svg><div><b>Joice Cereser</b><small>Pediatria · Joice Care</small></div></div>
   <div><h1>Um cuidado que acompanha cada fase.</h1><p>Consultas, crescimento e desenvolvimento do seu filho, em um espaço feito para a sua família.</p></div>
   <img class="lg-portrait" src="/img/hero.jpg" alt="Dra. Joice Cereser" width="600" height="250"></div>
-  <div class="lg-panel"><div><span class="lg-kicker">Área da família</span><h2>Bem-vindo ao Joice Care.</h2><p>Entre com o WhatsApp cadastrado no consultório e seu código de acesso.</p></div>
+  <div class="lg-panel"><div><span class="lg-kicker">Área da família</span><h2>Bem-vindo ao Joice Care.</h2><p>Entre com seu WhatsApp e seu código de acesso — ou crie sua conta agora mesmo. Leva menos de um minuto.</p></div>
+  <div class="auth-tabs" role="tablist" aria-label="Entrar ou criar conta">
+    <button type="button" id="tabLogin" aria-pressed="true">Entrar</button>
+    <button type="button" id="tabSignup" aria-pressed="false">Criar minha conta</button>
+  </div>
   <form class="lg-card" id="lgF">
-    <label class="field"><span>WhatsApp cadastrado</span><input id="lgTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></label>
+    <label class="field"><span>Seu WhatsApp</span><input id="lgTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></label>
     <label class="field"><span>Código de acesso (6 dígitos)</span><input id="lgCode" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" minlength="6" pattern="[0-9]{6}" placeholder="000000" required></label>
     <div class="err" id="lgErr" role="alert" aria-live="polite"></div><button class="btn btn-p full" type="submit" id="lgBtn">Acessar minha conta</button>
     <button type="button" class="lg-help" id="lgHelp">Não tenho meu código de acesso</button>
   </form>
+  <form class="lg-card" id="suF" hidden>
+    <label class="field"><span>Seu nome e sobrenome</span><input id="suName" type="text" autocomplete="name" placeholder="Ex.: Maria Silva" required></label>
+    <label class="field"><span>Seu WhatsApp</span><input id="suTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></label>
+    <label class="field"><span>Crie um código de acesso (6 números)</span><input id="suCode" class="code" inputmode="numeric" autocomplete="new-password" maxlength="6" minlength="6" pattern="[0-9]{6}" placeholder="000000" required></label>
+    <label class="field"><span>Repita o código</span><input id="suCode2" class="code" inputmode="numeric" autocomplete="new-password" maxlength="6" minlength="6" pattern="[0-9]{6}" placeholder="000000" required></label>
+    <label class="consent"><input type="checkbox" id="suConsent" required><span>Autorizo a equipe da Dra. Joice a criar minha conta no aplicativo e a entrar em contato comigo pelo WhatsApp.</span></label>
+    <div class="err" id="suErr" role="alert" aria-live="polite"></div><button class="btn btn-p full" type="submit" id="suBtn">Criar minha conta e entrar</button>
+    <p class="su-note">É este código que você vai usar para entrar nas próximas vezes. Guarde ele com você.</p>
+  </form>
   <div class="inst" id="instCard" hidden>
-    <div class="row"><span class="ic"><svg aria-hidden="true"><use href="#i-dl"/></svg></span><div><b>Tenha o Joice Care no seu celular</b><p>Instale o aplicativo: ele fica na sua tela inicial e abre direto nas suas consultas e no acompanhamento do seu filho. É grátis e não precisa de loja.</p></div></div>
+    <div class="row"><span class="ic"><svg aria-hidden="true"><use href="#i-dl"/></svg></span><div><b>Tenha o Joice Care no seu celular</b><p>Instale o aplicativo: ele fica na sua tela inicial e abre direto nas suas consultas e no acompanhamento do seu filho. É grátis e não precisa de loja. Qualquer família pode baixar — depois é só criar sua conta aqui mesmo, em segundos.</p></div></div>
     <button class="btn btn-o full" id="instBtn" type="button">Instalar o aplicativo</button>
     <p class="hint" id="instHint" hidden></p>
     <button class="done" id="instDone" type="button" hidden>Já adicionei à tela inicial</button>
   </div>
-  <p class="lg-privacy">O acesso é individual e fornecido pela equipe do consultório. <a href="/privacidade">Privacidade</a>.</p>
+  <p class="lg-privacy">O acesso é individual e protegido pelo seu código. Só você e a equipe da Dra. Joice veem os dados da sua família. <a href="/privacidade">Privacidade</a>.</p>
   <div class="lg-foot">Ainda não é paciente? <a href="/?agendar=1">Solicite uma consulta</a></div></div>
 </section>
 
@@ -236,7 +255,7 @@ var SB='https://phjhedoavxicpsvuxmls.supabase.co',KEY='sb_publishable_3luHSKJnQc
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 var ft=ls('jc_fam'),D=null,cfg={whatsapp:'',instagram:'dra.joicecereser'},view='inicio',kidSel=null,kidTab='cresc';
-var ERR={acesso_invalido:'WhatsApp ou código não conferem. Peça um novo código à equipe.',muitas_tentativas:'Muitas tentativas. Aguarde 15 minutos.',sessao_invalida:'Sessão expirada.'};
+var ERR={acesso_invalido:'WhatsApp ou código não conferem. Peça um novo código à equipe.',muitas_tentativas:'Muitas tentativas. Aguarde 15 minutos.',sessao_invalida:'Sessão expirada.',consentimento:'Marque a autorização para criarmos sua conta.',telefone_invalido:'Confira o número de WhatsApp (com DDD).',nome_invalido:'Escreva seu nome e sobrenome.',codigo_invalido:'O código precisa ter exatamente 6 números.',acesso_ja_existe:'Este WhatsApp já tem acesso ao aplicativo. Entre com seu código — ou fale com a equipe se precisar de um novo.',muitos_pedidos:'Recebemos muitos pedidos seguidos. Aguarde alguns minutos.'};
 function rpc(fn,b){return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){return r.text().then(function(t){if(!r.ok){var m='';try{m=JSON.parse(t).message}catch(e){}if(m==='sessao_invalida'){ls('jc_fam',null);ft=null;showLogin()}throw new Error(ERR[m]||'Não foi possível agora. Tente de novo.')}return t?JSON.parse(t):null})})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2400)}
@@ -262,6 +281,17 @@ function showLogin(){$('#app').hidden=true;$('#login').hidden=false}
 $('#lgHelp').onclick=function(){window.open(waLink('Olá! Preciso de ajuda para acessar o aplicativo da família.'),'_blank','noopener,noreferrer')};
 $('#lgF').onsubmit=function(e){e.preventDefault();var b=$('#lgBtn');b.disabled=true;b.textContent='Entrando…';$('#lgErr').textContent='';
   rpc('joice_family_login',{p_phone:$('#lgTel').value,p_code:$('#lgCode').value}).then(function(r){ft=r.token;ls('jc_fam',ft);start()}).catch(function(er){$('#lgErr').textContent=er.message}).then(function(){b.disabled=false;b.textContent='Acessar minha conta'})};
+
+/* criar conta (auto-cadastro — funil de captação) */
+$('#suTel').addEventListener('input',function(){this.value=maskPhone(this.value)});
+function authTab(w){var login=w==='login';$('#lgF').hidden=!login;$('#suF').hidden=login;$('#tabLogin').setAttribute('aria-pressed',String(login));$('#tabSignup').setAttribute('aria-pressed',String(!login))}
+$('#tabLogin').onclick=function(){authTab('login')};
+$('#tabSignup').onclick=function(){authTab('signup')};
+$('#suF').onsubmit=function(e){e.preventDefault();var er=$('#suErr');er.textContent='';
+  if($('#suCode').value!==$('#suCode2').value){er.textContent='Os códigos não são iguais. Confira e tente de novo.';return}
+  if(!$('#suConsent').checked){er.textContent='Marque a autorização para criarmos sua conta.';return}
+  var b=$('#suBtn');b.disabled=true;b.textContent='Criando sua conta…';
+  rpc('joice_family_signup',{p_name:$('#suName').value,p_phone:$('#suTel').value,p_code:$('#suCode').value,p_consent:true}).then(function(r){ft=r.token;ls('jc_fam',ft);start()}).catch(function(e2){er.textContent=e2.message;if(/já tem acesso/.test(e2.message))authTab('login')}).then(function(){b.disabled=false;b.textContent='Criar minha conta e entrar'})};
 
 function start(){rpc('joice_family_me',{p_ftoken:ft}).then(function(d){D=d;$('#login').hidden=true;$('#app').hidden=false;
   var p=parts(new Date()),h=+p.hour,d0=dayObj(isoDay(new Date()));$('#hdDate').textContent=WD[d0.getUTCDay()].split('-')[0]+', '+d0.getUTCDate()+' de '+MES[d0.getUTCMonth()];
