@@ -277,7 +277,7 @@ fetch('/api/config').then(function(r){return r.json()}).then(function(c){if(c){c
 function maskPhone(v){v=v.replace(/\D/g,'').slice(0,11);if(v.length>10)return '('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);if(v.length>6)return '('+v.slice(0,2)+') '+v.slice(2,6)+'-'+v.slice(6);if(v.length>2)return '('+v.slice(0,2)+') '+v.slice(2);return v}
 $('#lgTel').addEventListener('input',function(){this.value=maskPhone(this.value)});
 var qp=new URLSearchParams(location.search);if(qp.get('t'))$('#lgTel').value=maskPhone(qp.get('t'));
-function showLogin(){$('#app').hidden=true;$('#login').hidden=false}
+function showLogin(){$('#app').hidden=true;$('#login').hidden=false;authTab('login')}
 $('#lgHelp').onclick=function(){window.open(waLink('Olá! Preciso de ajuda para acessar o aplicativo da família.'),'_blank','noopener,noreferrer')};
 $('#lgF').onsubmit=function(e){e.preventDefault();var b=$('#lgBtn');b.disabled=true;b.textContent='Entrando…';$('#lgErr').textContent='';
   rpc('joice_family_login',{p_phone:$('#lgTel').value,p_code:$('#lgCode').value}).then(function(r){ft=r.token;ls('jc_fam',ft);start()}).catch(function(er){$('#lgErr').textContent=er.message}).then(function(){b.disabled=false;b.textContent='Acessar minha conta'})};
