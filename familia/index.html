@@ -159,6 +159,80 @@ h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.01em}
 .inst .btn{margin-top:14px}
 .inst .hint{margin-top:12px;font-size:13.5px;color:var(--texto);line-height:1.55}
 .inst .done{margin-top:8px;background:none;border:0;color:var(--caramelo);font:500 13.5px/1 "Jost";cursor:pointer;text-decoration:underline;padding:8px 4px}
+
+/* ferramentas da família */
+.segx{display:flex;gap:6px;overflow-x:auto;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:14px 0;scrollbar-width:none}
+.segx::-webkit-scrollbar{display:none}
+.segx button{flex:1 0 auto;border:0;background:none;padding:10px 12px;border-radius:10px;cursor:pointer;font:500 13.5px/1 "Jost";color:var(--texto);white-space:nowrap}
+.segx button[aria-pressed="true"]{background:var(--caramelo);color:#fff}
+.tl{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px 18px}
+.tl .row{display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--line);align-items:flex-start}
+.tl .row:first-child{border-top:0}
+.tl .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--t-salvia);color:var(--oliva)}
+.tl .ic.late{background:var(--t-argila);color:#9B4A35}
+.tl .ic svg{width:20px;height:20px}
+.tl b{display:block;font:500 14.5px/1.3 "Jost"}
+.tl small{color:var(--mudo);font-size:13px}
+.tl .bdg{margin-left:auto;flex:none;font:500 11px/1 "Jost";padding:6px 9px;border-radius:999px;background:var(--t-salvia);color:var(--oliva)}
+.tl .bdg.late{background:var(--t-argila);color:#9B4A35}
+.tl .bdg.soon{background:var(--t-ouro);color:#8A6A2A}
+.vac{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.vac .top{display:flex;gap:10px;align-items:flex-start}
+.vac b{font:500 15px/1.3 "Jost"}
+.vac .src{font:500 10px/1 "Jost";letter-spacing:.1em;padding:5px 8px;border-radius:999px;background:var(--t-salvia);color:var(--oliva);flex:none}
+.vac .src.sbp{background:var(--t-ouro);color:#8A6A2A}
+.vac small{display:block;color:var(--mudo);font-size:13px;margin-top:3px}
+.vac .st{font:500 12px/1 "Jost";padding:6px 10px;border-radius:999px;background:var(--t-ouro);color:#8A6A2A;flex:none}
+.vac .st.ok{background:var(--t-salvia);color:var(--oliva)}
+.vac .st.late{background:var(--t-argila);color:#9B4A35}
+.vac .st.fut{background:var(--bg);color:var(--mudo);border:1px solid var(--line)}
+.vac .mark{margin-top:12px;display:flex;gap:8px}
+.vac .mark input{flex:1;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--bg);font-size:15px}
+.vac .mark .btn{padding:11px 14px;font-size:14px}
+.qb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.qb button{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:13px 6px 11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;font:500 12.5px/1.15 "Jost";color:var(--texto)}
+.qb button svg{width:22px;height:22px;color:var(--caramelo)}
+.qb button[aria-pressed="true"]{background:var(--t-caramelo);border-color:var(--caramelo)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.panel .field{margin-bottom:12px}
+.panel .field input,.panel .field select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.sum .cell{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.sum b{display:block;font:600 20px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--cafe)}
+.sum small{color:var(--mudo);font-size:11px}
+.logrow{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:flex-start}
+.logrow:first-of-type{border-top:0}
+.logrow .ic{width:36px;height:36px;border-radius:11px;background:var(--t-caramelo);color:var(--caramelo);display:grid;place-items:center;flex:none}
+.logrow .ic svg{width:19px;height:19px}
+.logrow b{font:500 14px/1.3 "Jost";display:block}
+.logrow small{color:var(--mudo);font-size:12.5px}
+.logrow .del{margin-left:auto;border:0;background:none;color:var(--mudo);cursor:pointer;font-size:17px;padding:2px 6px}
+.dayh{font:500 11px/1 "Jost";letter-spacing:.14em;text-transform:uppercase;color:var(--caramelo);margin:16px 0 4px}
+.urg{border-radius:20px;padding:18px;margin-bottom:12px;border:1px solid var(--line);background:var(--surface)}
+.urg.em{border:0;background:#9B3B2E;color:#fff}
+.urg.em small,.urg.em .src{color:rgba(255,255,255,.85)}
+.urg h3{font:600 20px/1.25 "Cormorant Garamond",Georgia,serif}
+.urg .lv{font:500 11px/1 "Jost";letter-spacing:.12em;text-transform:uppercase;display:inline-block;padding:6px 10px;border-radius:999px;background:var(--t-argila);color:#9B4A35;margin-bottom:10px}
+.urg.em .lv{background:rgba(255,255,255,.2);color:#fff}
+.urg .lv.mid{background:var(--t-ouro);color:#8A6A2A}
+.urg .lv.low{background:var(--t-salvia);color:var(--oliva)}
+.urg ul{margin:8px 0 0;padding-left:18px}
+.urg li{margin:6px 0;font-size:14.5px}
+.urg small{display:block;margin-top:10px;color:var(--mudo);font-size:12.5px}
+.urg .acts{display:flex;gap:8px;margin-top:14px}
+.urg .acts .btn{flex:1;padding:13px 8px;font-size:14px}
+.foodchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.foodchips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 12px;font:400 13px/1 "Jost";cursor:pointer;color:var(--texto)}
+.foodchips button:active{background:var(--t-caramelo)}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:10px}
+.phase h4{font:600 18px/1.25 "Cormorant Garamond",Georgia,serif;margin:0 0 6px}
+.phase ul{margin:6px 0 0;padding-left:18px}
+.phase li{margin:5px 0;font-size:14.5px}
+.phase.cur{border-color:var(--caramelo);box-shadow:0 0 0 3px rgba(162,107,68,.12)}
+.warnbox{background:#9B3B2E;color:#fff;border-radius:20px;padding:18px;margin-bottom:14px}
+.warnbox b{font:600 19px/1.3 "Cormorant Garamond",Georgia,serif;display:block}
+.warnbox p{margin:6px 0 0;font-size:14px;color:rgba(255,255,255,.9)}
+
 /* Joice Care — entrada editorial responsiva */
 #login{width:min(1080px,100%);min-height:100dvh;margin:auto;display:grid;grid-template-columns:1.02fr 1fr;align-items:stretch;background:#fffdf9;border:1px solid #e6dacb;border-radius:30px;overflow:hidden}
 .shell:has(#login:not([hidden])){max-width:none;background:transparent;box-shadow:none;display:grid;align-items:center;padding:32px 24px}
@@ -255,7 +329,7 @@ var SB='https://phjhedoavxicpsvuxmls.supabase.co',KEY='sb_publishable_3luHSKJnQc
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 var ft=ls('jc_fam'),D=null,cfg={whatsapp:'',instagram:'dra.joicecereser'},view='inicio',kidSel=null,kidTab='cresc';
-var ERR={acesso_invalido:'WhatsApp ou código não conferem. Peça um novo código à equipe.',muitas_tentativas:'Muitas tentativas. Aguarde 15 minutos.',sessao_invalida:'Sessão expirada.',consentimento:'Marque a autorização para criarmos sua conta.',telefone_invalido:'Confira o número de WhatsApp (com DDD).',nome_invalido:'Escreva seu nome e sobrenome.',codigo_invalido:'O código precisa ter exatamente 6 números.',acesso_ja_existe:'Este WhatsApp já tem acesso ao aplicativo. Entre com seu código — ou fale com a equipe se precisar de um novo.',muitos_pedidos:'Recebemos muitos pedidos seguidos. Aguarde alguns minutos.'};
+var ERR={acesso_invalido:'WhatsApp ou código não conferem. Peça um novo código à equipe.',muitas_tentativas:'Muitas tentativas. Aguarde 15 minutos.',sessao_invalida:'Sessão expirada.',consentimento:'Marque a autorização para criarmos sua conta.',telefone_invalido:'Confira o número de WhatsApp (com DDD).',nome_invalido:'Escreva seu nome e sobrenome.',codigo_invalido:'O código precisa ter exatamente 6 números.',acesso_ja_existe:'Este WhatsApp já tem acesso ao aplicativo. Entre com seu código — ou fale com a equipe se precisar de um novo.',muitos_pedidos:'Recebemos muitos pedidos seguidos. Aguarde alguns minutos.',nome_invalido_filho:'Escreva o nome do seu filho.',nascimento_invalido:'Confira a data de nascimento.',data_futura:'A data não pode ser no futuro.',invalido:'Não foi possível agora. Tente de novo.'};
 function rpc(fn,b){return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){return r.text().then(function(t){if(!r.ok){var m='';try{m=JSON.parse(t).message}catch(e){}if(m==='sessao_invalida'){ls('jc_fam',null);ft=null;showLogin()}throw new Error(ERR[m]||'Não foi possível agora. Tente de novo.')}return t?JSON.parse(t):null})})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2400)}
@@ -297,8 +371,8 @@ function start(){rpc('joice_family_me',{p_ftoken:ft}).then(function(d){D=d;$('#l
   var p=parts(new Date()),h=+p.hour,d0=dayObj(isoDay(new Date()));$('#hdDate').textContent=WD[d0.getUTCDay()].split('-')[0]+', '+d0.getUTCDate()+' de '+MES[d0.getUTCMonth()];
   $('#hdHello').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', '+first(d.parent&&d.parent.name);
   if(!kidSel&&d.children&&d.children[0])kidSel=d.children[0].id;go(location.hash.slice(1)||'inicio')}).catch(function(){showLogin()})}
-function go(v){if(!/^(inicio|filhos|ler|equipe)$/.test(v))v='inicio';view=v;$$('#tabs button').forEach(function(b){if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});history.replaceState(null,'','#'+v);window.scrollTo(0,0);
-  ({inicio:vInicio,filhos:vFilhos,ler:vLer,equipe:vEquipe})[v]()}
+function go(v){if(!/^(inicio|filhos|ler|equipe|urgente)$/.test(v))v='inicio';view=v;$$('#tabs button').forEach(function(b){if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});history.replaceState(null,'','#'+v);window.scrollTo(0,0);
+  ({inicio:vInicio,filhos:vFilhos,ler:vLer,equipe:vEquipe,urgente:vUrgente})[v]()}
 $$('#tabs button').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
 
 /* ---------- início ---------- */
@@ -313,35 +387,44 @@ function vInicio(){var v=$('#view'),nx=(D.next||[])[0],h='';
   h+='<div class="sect"><h2>Atalhos</h2><div class="tiles">'+
     '<button class="tile" data-go="cresc"><svg><use href="#i-grow"/></svg><b>Curva de crescimento</b></button>'+
     '<button class="tile" data-go="dev"><svg><use href="#i-star"/></svg><b>Diário do desenvolvimento</b></button>'+
+    '<button class="tile" data-go="vac"><svg><use href="#i-doc"/></svg><b>Carteira de vacinas</b></button>'+
+    '<button class="tile" data-go="diario"><svg><use href="#i-book"/></svg><b>Diário do bebê</b></button>'+
+    '<button class="tile" data-go="urgente"><svg><use href="#i-chat"/></svg><b>É urgente?</b></button>'+
+    '<button class="tile" data-go="alimentos"><svg><use href="#i-star"/></svg><b>Introdução alimentar</b></button>'+
     '<button class="tile" data-agendar><svg><use href="#i-cal"/></svg><b>Nova consulta</b></button>'+
     '<a class="tile" href="/guia/os-primeiros-sinais.pdf" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg><b>Guia: os primeiros sinais</b></a>'+
     '<button class="tile" data-tab="ler"><svg><use href="#i-book"/></svg><b>Para ler com calma</b></button>'+
     '<a class="tile" target="_blank" rel="noopener" href="'+waLink('Olá! Sou '+D.parent.name+' e tenho uma dúvida.')+'"><svg><use href="#i-wa"/></svg><b>Falar com a equipe</b></a></div></div>';
   var kids=D.children||[];
-  h+='<div class="sect"><h2>Seus filhos</h2>'+(kids.length?kids.map(function(c){var g=(c.growth||[]).slice(-1)[0];return '<button class="kid" data-k="'+c.id+'"><span class="av '+(c.sex||'')+'">'+esc(ini(c.name))+'</span><span><b>'+esc(c.name)+'</b><small>'+esc([c.birth_date?ageTxt(c.birth_date):'',g&&g.weight_kg?String(+g.weight_kg).replace('.',',')+' kg':'',g&&g.height_cm?String(+g.height_cm).replace('.',',')+' cm':''].filter(Boolean).join(' · '))+'</small></span><svg class="go" width="18" height="18"><use href="#i-r"/></svg></button>'}).join(''):'<div class="empty">A ficha do seu filho aparece aqui depois da primeira consulta.</div>')+'</div>';
+  h+='<div class="sect"><h2>Seus filhos</h2>'+(kids.length?kids.map(function(c){var g=(c.growth||[]).slice(-1)[0];return '<button class="kid" data-k="'+c.id+'"><span class="av '+(c.sex||'')+'">'+esc(ini(c.name))+'</span><span><b>'+esc(c.name)+'</b><small>'+esc([c.birth_date?ageTxt(c.birth_date):'',g&&g.weight_kg?String(+g.weight_kg).replace('.',',')+' kg':'',g&&g.height_cm?String(+g.height_cm).replace('.',',')+' cm':''].filter(Boolean).join(' · '))+'</small></span><svg class="go" width="18" height="18"><use href="#i-r"/></svg></button>'}).join(''):'<div class="empty">Você ainda não cadastrou nenhum filho. Adicione o primeiro para acompanhar vacinas, crescimento, diário e introdução alimentar.</div>')+'<button class="btn btn-l full" data-addkid style="margin-top:10px">+ Adicionar um filho</button></div>';
   var c0=kids.filter(function(c){return c.birth_date})[0];
   if(c0){var am=ageMonths(c0.birth_date),pick=null;M.forEach(function(a){if(a.m>am-0.1&&!pick)pick=a});if(!pick)pick=M[M.length-1];
     var its=[].concat(pick.i.soc.slice(0,1),pick.i.lin.slice(0,2),pick.i.mov.slice(0,1));
     h+='<div class="sect"><h2>Para observar em '+esc(first(c0.name))+'</h2><div class="obs"><div class="h">Próxima fase: '+pick.n+' '+pick.u+'</div><ul>'+its.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul><p class="note">Marcos da cartilha do CDC traduzida pela Sociedade Brasileira de Pediatria. Cada criança tem o seu ritmo; leve suas observações para a consulta.</p></div></div>'}
   v.innerHTML=h;
+  (D.children||[]).filter(function(c){return c.birth_date}).forEach(function(c){loadCD(c).catch(function(){})});
+  setTimeout(function(){if(view!=='inicio'||!$('#view'))return;var tl=timelineHTML();if(tl){var d=document.createElement('div');d.innerHTML=tl;var sect=$('.sect',v);if(sect&&sect.nextSibling)v.insertBefore(d.firstChild,sect.nextSibling);else v.appendChild(d.firstChild)}},600);
   var cf=$('#cfBtn');if(cf)cf.onclick=function(){cf.disabled=true;rpc('joice_family_confirm',{p_ftoken:ft,p_appt:nx.id}).then(function(){nx.status='confirmado';toast('Presença confirmada. Até lá!');vInicio()}).catch(function(e){toast(e.message);cf.disabled=false})};
   var ib=$('#icsBtn');if(ib)ib.onclick=function(){ics(nx)};
   $$('[data-k]',v).forEach(function(b){b.onclick=function(){kidSel=b.dataset.k;kidTab='cresc';go('filhos')}});
-  $$('[data-go]',v).forEach(function(b){b.onclick=function(){kidTab=b.dataset.go;go('filhos')}});
+  $$('[data-addkid]',v).forEach(function(b){b.onclick=function(){vAddKid()}});
+  $$('[data-go]',v).forEach(function(b){b.onclick=function(){if(b.dataset.go==='urgente'){go('urgente');return}kidTab=b.dataset.go;go('filhos')}});
   $$('[data-tab]',v).forEach(function(b){b.onclick=function(){go(b.dataset.tab)}});
 }
 
 /* ---------- filhos ---------- */
 function vFilhos(){var v=$('#view'),kids=D.children||[];
-  if(!kids.length){v.innerHTML='<div class="empty fade" style="margin-top:10px">A ficha do seu filho é criada pela equipe da Dra. Joice na consulta. Depois disso, a curva de crescimento e o diário do desenvolvimento aparecem aqui.</div>';return}
+  if(!kids.length){vAddKid();return}
   var c=kids.filter(function(k){return k.id===kidSel})[0]||kids[0];kidSel=c.id;
   var h=(kids.length>1?'<div class="chips">'+kids.map(function(k){return '<button data-k="'+k.id+'" aria-pressed="'+(k.id===c.id)+'">'+esc(first(k.name))+'</button>'}).join('')+'</div>':'')+
     '<div class="kid" style="cursor:default;margin-top:'+(kids.length>1?'12px':'4px')+'"><span class="av '+(c.sex||'')+'">'+esc(ini(c.name))+'</span><span><b>'+esc(c.name)+'</b><small>'+esc(c.birth_date?ageTxt(c.birth_date)+' · nasceu em '+dayObj(c.birth_date).toLocaleDateString('pt-BR',{timeZone:'UTC'}):'')+'</small></span></div>'+
-    '<div class="seg"><button data-t="cresc" aria-pressed="'+(kidTab==='cresc')+'">Crescimento</button><button data-t="dev" aria-pressed="'+(kidTab==='dev')+'">Desenvolvimento</button></div><div id="kidBody"></div>';
+    '<button class="btn btn-l full" data-addkid style="margin:2px 0 4px">+ Adicionar outro filho</button>'+
+    '<div class="segx"><button data-t="cresc" aria-pressed="'+(kidTab==='cresc')+'">Crescimento</button><button data-t="dev" aria-pressed="'+(kidTab==='dev')+'">Desenvolvimento</button><button data-t="vac" aria-pressed="'+(kidTab==='vac')+'">Vacinas</button><button data-t="diario" aria-pressed="'+(kidTab==='diario')+'">Diário do bebê</button><button data-t="alimentos" aria-pressed="'+(kidTab==='alimentos')+'">Alimentação</button></div><div id="kidBody"></div>';
   v.innerHTML=h;
   $$('.chips button',v).forEach(function(b){b.onclick=function(){kidSel=b.dataset.k;vFilhos()}});
-  $$('.seg button',v).forEach(function(b){b.onclick=function(){kidTab=b.dataset.t;vFilhos()}});
-  if(kidTab==='cresc')growth(c);else dev(c);
+  $$('.segx button',v).forEach(function(b){b.onclick=function(){kidTab=b.dataset.t;vFilhos()}});
+  $$('[data-addkid]',v).forEach(function(b){b.onclick=function(){vAddKid()}});
+  if(kidTab==='cresc')growth(c);else if(kidTab==='vac')vacinas(c);else if(kidTab==='diario')diario(c);else if(kidTab==='alimentos')alimentos(c);else dev(c);
 }
 function growth(c){var b=$('#kidBody');
   if(!c.birth_date||!c.sex){b.innerHTML='<div class="empty">A curva aparece depois que a equipe completar a ficha na consulta.</div>';return}
@@ -371,9 +454,11 @@ function dev(c){var b=$('#kidBody'),ans=c.milestones||{},age=c.birth_date?ageMon
 
 /* ---------- para ler ---------- */
 function vLer(){$('#view').innerHTML='<div class="sect fade" style="margin-top:6px"><h2>Para ler com calma</h2>'+
+  '<a class="art hl" href="#urgente" id="lerUrg"><small>Guia rápido</small><b>É urgente ou pode esperar?</b><span>Febre, engasgo, queda, respiração: o que fazer agora, situação por situação.</span></a>'+
   '<a class="art hl" href="/guia/os-primeiros-sinais.pdf" target="_blank" rel="noopener"><small>Guia gratuito</small><b>Os primeiros sinais: guia para pais</b><span>O que observar de 2 meses a 5 anos e quando agir.</span></a>'+
   [['Desenvolvimento','Marcos do desenvolvimento: guia de 2 meses a 5 anos','marcos-do-desenvolvimento'],['Autismo','Sinais de autismo em bebês: o que observar até os 2 anos','sinais-de-autismo-em-bebes'],['Fala','Meu filho de 2 anos ainda não fala. Quando me preocupar?','meu-filho-nao-fala'],['Autismo','Autismo, atraso de fala ou timidez: como diferenciar','autismo-ou-atraso-de-fala'],['TDAH','TDAH na infância: agitação normal ou sinal de atenção?','tdah-na-infancia'],['Consulta','Como é a consulta com a Dra. Joice','pediatra-em-tatui']].map(function(a){return '<a class="art" href="/artigos/'+a[2]+'/" target="_blank" rel="noopener"><small>'+a[0]+'</small><b>'+a[1]+'</b><span>Ler no site →</span></a>'}).join('')+
-  '<a class="art" href="/desenvolvimento/" target="_blank" rel="noopener"><small>Ferramenta</small><b>Checklist do desenvolvimento</b><span>Marque o que seu filho já faz em cada idade.</span></a></div>'}
+  '<a class="art" href="/desenvolvimento/" target="_blank" rel="noopener"><small>Ferramenta</small><b>Checklist do desenvolvimento</b><span>Marque o que seu filho já faz em cada idade.</span></a></div>';
+  var lu=$('#lerUrg');if(lu)lu.onclick=function(e){e.preventDefault();go('urgente')}}
 
 /* ---------- consultório ---------- */
 function vEquipe(){$('#view').innerHTML='<div class="doc fade" style="margin-top:6px"><div class="mono">JC</div><h2>Dra. Joice Cereser</h2><p>Médica pediatra · neurodesenvolvimento infantil</p><p>CRM-SP 174512 · RQE 119336</p></div>'+
@@ -387,6 +472,164 @@ function vEquipe(){$('#view').innerHTML='<div class="doc fade" style="margin-top
   $('#outBtn').onclick=function(){if(!confirm('Sair do aplicativo?'))return;rpc('joice_family_logout',{p_ftoken:ft}).catch(function(){});ls('jc_fam',null);ft=null;showLogin()}
   var ib2=$('[data-inst]');if(ib2)ib2.onclick=askInstall}
 
+
+
+/* ---------- ferramentas da família (vacinas, diário, urgência, lembretes, alimentos) ---------- */
+function addMonthsD(ds,m){var d=dayObj(ds);var day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+m);var last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();d.setUTCDate(Math.min(day,last));return isoDay(d.toISOString())}
+function fmtD(ds){return dayObj(ds).toLocaleDateString('pt-BR',{timeZone:'UTC'})}
+var VAC=[
+{k:'bcg',n:'BCG',s:'PNI',d:[{m:0,l:'Dose única'}]},
+{k:'hepb',n:'Hepatite B',s:'PNI',d:[{m:0,l:'Dose ao nascer (as seguintes vêm na pentavalente)'}]},
+{k:'penta',n:'Pentavalente (DTP + Hib + Hepatite B)',s:'PNI',d:[{m:2,l:'1ª dose'},{m:4,l:'2ª dose'},{m:6,l:'3ª dose'}]},
+{k:'vip',n:'Poliomielite (VIP)',s:'PNI',d:[{m:2,l:'1ª dose'},{m:4,l:'2ª dose'},{m:6,l:'3ª dose'},{m:15,l:'Reforço'}]},
+{k:'pneumo',n:'Pneumocócica 10-valente',s:'PNI',d:[{m:2,l:'1ª dose'},{m:4,l:'2ª dose'},{m:12,l:'Reforço'}]},
+{k:'rota',n:'Rotavírus',s:'PNI',d:[{m:2,l:'1ª dose'},{m:4,l:'2ª dose'}]},
+{k:'meningoc',n:'Meningocócica C',s:'PNI',d:[{m:3,l:'1ª dose'},{m:5,l:'2ª dose'},{m:12,l:'Reforço'}]},
+{k:'meningob',n:'Meningocócica B',s:'SBP',d:[{m:3,l:'1ª dose'},{m:5,l:'2ª dose'},{m:12,l:'Reforço'}]},
+{k:'covid',n:'Covid-19',s:'PNI',d:[{m:6,l:'1ª dose'},{m:7,l:'2ª dose'},{m:9,l:'3ª dose'}]},
+{k:'influenza',n:'Influenza (gripe)',s:'PNI',anual:true,d:[{m:6,l:'Todo ano, na campanha'}]},
+{k:'fa',n:'Febre amarela',s:'PNI',d:[{m:9,l:'1ª dose'},{m:48,l:'Reforço'}]},
+{k:'scr',n:'Tríplice viral (sarampo, caxumba e rubéola)',s:'PNI',d:[{m:12,l:'1ª dose'},{m:15,l:'2ª dose (na tetraviral)'}]},
+{k:'hepa',n:'Hepatite A',s:'PNI',d:[{m:15,l:'Dose única'}]},
+{k:'dtp',n:'DTP (tríplice bacteriana)',s:'PNI',d:[{m:15,l:'1º reforço'},{m:48,l:'2º reforço'}]},
+{k:'varicela',n:'Varicela (catapora)',s:'PNI',d:[{m:15,l:'1ª dose (na tetraviral)'},{m:48,l:'2ª dose'}]}
+];
+var PUERI=[{m:0,l:'na primeira semana de vida'},{m:1,l:'com 1 mês'},{m:2,l:'com 2 meses'},{m:3,l:'com 3 meses'},{m:4,l:'com 4 meses'},{m:5,l:'com 5 meses'},{m:6,l:'com 6 meses'},{m:9,l:'com 9 meses'},{m:12,l:'com 1 ano'},{m:15,l:'com 15 meses'},{m:18,l:'com 18 meses'},{m:24,l:'com 2 anos'},{m:36,l:'com 3 anos'},{m:48,l:'com 4 anos'},{m:60,l:'com 5 anos'}];
+var CDATA={};
+function loadCD(c){if(CDATA[c.id])return Promise.resolve(CDATA[c.id]);return rpc('joice_family_child_data',{p_ftoken:ft,p_child:c.id}).then(function(d){CDATA[c.id]=d;return d})}
+function vacStatus(c,v,dz,applied){var due=addMonthsD(c.birth_date,dz.m),today=isoDay(new Date());
+  if(applied)return{st:'ok',txt:'Aplicada em '+fmtD(applied.applied_on),due:due};
+  if(v.anual){if(!applied)return{st:today>=due?'late':'fut',txt:today>=due?'Campanha deste ano':'A partir de '+ageLbl(dz.m),due:due}}
+  if(today>addMonthsD(due,1))return{st:'late',txt:'Era para '+fmtD(due),due:due};
+  if(today>=due)return{st:'soon',txt:'É agora · desde '+fmtD(due),due:due};
+  if(due<=addMonthsD(today,1))return{st:'soon',txt:'Chegando · '+fmtD(due),due:due};
+  return{st:'fut',txt:ageLbl(dz.m)+' · '+fmtD(due),due:due}}
+function ageLbl(m){if(m===0)return 'Ao nascer';if(m<24)return 'Aos '+m+' meses';return 'Aos '+(m/12)+' anos'}
+function vacMap(cd){var mp={};(cd.vaccines||[]).forEach(function(x){mp[x.vaccine_key+'|'+x.dose_no]=x});return mp}
+
+/* ----- lembretes / timeline (ferramenta 4) ----- */
+function timelineItems(){var out=[],today=isoDay(new Date()),lim=addMonthsD(today,3),kids=(D.children||[]).filter(function(c){return c.birth_date});
+  kids.forEach(function(c){var cd=CDATA[c.id];
+    if(cd){var mp=vacMap(cd);VAC.forEach(function(v){v.d.forEach(function(dz,ix){var ap=mp[v.k+'|'+(ix+1)];if(ap)return;var due=addMonthsD(c.birth_date,dz.m);if(due<=lim)out.push({t:'Vacina: '+v.n,sub:first(c.name)+' · '+dz.l+' · '+fmtD(due),late:today>addMonthsD(due,1),when:due,ic:'i-doc'})})})}
+    PUERI.forEach(function(p){var due=addMonthsD(c.birth_date,p.m);if(due>=addMonthsD(today,-2)&&due<=lim)out.push({t:'Consulta de puericultura',sub:first(c.name)+' · '+p.l+' · '+fmtD(due),late:today>addMonthsD(due,1),when:due,ic:'i-cal'})});
+    var am=ageMonths(c.birth_date);
+    if(am<7){var d6=addMonthsD(c.birth_date,6);if(d6<=lim)out.push({t:'Introdução alimentar',sub:first(c.name)+' · começa por volta dos 6 meses · '+fmtD(d6),late:false,when:d6,ic:'i-book'})}
+    var nx=null;M.forEach(function(a){if(a.m>am-0.1&&!nx)nx=a});if(nx)out.push({t:'Nova fase do desenvolvimento',sub:first(c.name)+' · '+nx.n+' '+nx.u+' — veja o que observar',late:false,when:addMonthsD(c.birth_date,Math.floor(nx.m)),ic:'i-star'});
+  });
+  out.sort(function(a,b){return a.when<b.when?-1:1});return out.slice(0,6)}
+function timelineHTML(){var its=timelineItems();if(!its.length)return '';
+  return '<div class="sect"><h2>Vem por aí</h2><div class="tl">'+its.map(function(i){return '<div class="row"><span class="ic'+(i.late?' late':'')+'"><svg><use href="#'+i.ic+'"/></svg></span><span><b>'+esc(i.t)+'</b><small>'+esc(i.sub)+'</small></span><span class="bdg '+(i.late?'late':'soon')+'">'+(i.late?'passou':'em breve')+'</span></div>'}).join('')+'</div><p class="note">Lembretes montados pela data de nascimento, com o Calendário Nacional de Vacinação (Ministério da Saúde) e o calendário de puericultura da Sociedade Brasileira de Pediatria. Eles aparecem aqui no app — abra de vez em quando para não perder nenhum.</p></div>'}
+
+/* ----- adicionar filho ----- */
+function vAddKid(){view='filhos';$$('#tabs button').forEach(function(b){if(b.dataset.v==='filhos')b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  $('#view').innerHTML='<div class="sect fade" style="margin-top:6px"><h2>Adicionar um filho</h2><form class="panel" id="akF">'+
+  '<label class="field"><span>Nome do filho</span><input id="akName" type="text" autocomplete="off" placeholder="Ex.: Alice" required></label>'+
+  '<label class="field"><span>Data de nascimento</span><input id="akBirth" type="date" required></label>'+
+  '<label class="field"><span>Sexo</span><select id="akSex"><option value="">Prefiro não dizer</option><option value="F">Menina</option><option value="M">Menino</option></select></label>'+
+  '<div class="err" id="akErr" role="alert"></div><button class="btn btn-p full" type="submit" id="akBtn">Adicionar e acompanhar</button>'+
+  '<p class="note">Com a data de nascimento, o app monta a carteira de vacinas, os lembretes e a introdução alimentar do seu filho. A equipe da Dra. Joice completa a ficha na consulta.</p></form></div>';
+  $('#akF').onsubmit=function(e){e.preventDefault();var b=$('#akBtn');b.disabled=true;b.textContent='Adicionando…';$('#akErr').textContent='';
+    rpc('joice_family_add_child',{p_ftoken:ft,p_name:$('#akName').value,p_birth_date:$('#akBirth').value||null,p_sex:$('#akSex').value||null}).then(function(r){kidSel=r.id;kidTab='vac';toast('Filho adicionado. Bem-vindos!');start()}).catch(function(er){$('#akErr').textContent=er.message;b.disabled=false;b.textContent='Adicionar e acompanhar'})}}
+
+/* ----- vacinas (ferramenta 1) ----- */
+function vacinas(c){var b=$('#kidBody');b.innerHTML='<div class="skel"></div>';
+  loadCD(c).then(function(cd){var mp=vacMap(cd),rows=[];
+    VAC.forEach(function(v){v.d.forEach(function(dz,ix){var ap=mp[v.k+'|'+(ix+1)];if(v.anual&&ap&&addMonthsD(ap.applied_on,11)<isoDay(new Date()))ap=null;rows.push({v:v,dz:dz,no:ix+1,ap:ap})})});
+    var ord={late:0,soon:1,ok:2,fut:3};rows.forEach(function(r){r.s=vacStatus(c,r.v,r.dz,r.ap)});rows.sort(function(a,b2){return ord[a.s.st]-ord[b2.s.st]||(a.s.due<b2.s.due?-1:1)});
+    var late=rows.filter(function(r){return r.s.st==='late'}).length,done=rows.filter(function(r){return r.s.st==='ok'}).length;
+    var h='<div class="prog" style="margin:0 0 12px"><span>'+done+' de '+rows.length+'</span><div class="bar"><i style="width:'+(rows.length?done/rows.length*100:0)+'%"></i></div><span>doses em dia</span></div>';
+    if(late)h+='<div class="vac" style="border-color:var(--argila)"><b>'+late+(late===1?' dose atrasada':' doses atrasadas')+'</b><small>Vacina atrasada não precisa recomeçar o esquema — é só completar. Peça um horário e a equipe organiza.</small><div class="mark"><button class="btn btn-p full" data-agendar>Pedir um horário</button></div></div>';
+    h+=rows.map(function(r){var id='v_'+r.v.k+'_'+r.no;
+      return '<div class="vac"><div class="top"><span style="flex:1"><b>'+esc(r.v.n)+'</b><small>'+esc(r.dz.l)+' · '+esc(r.s.txt)+'</small></span><span class="src'+(r.v.s==='SBP'?' sbp':'')+'">'+r.v.s+'</span><span class="st '+r.s.st+'">'+({ok:'aplicada',late:'atrasada',soon:'é agora',fut:'futura'})[r.s.st]+'</span></div>'+
+      (r.ap?'<div class="mark"><button class="btn btn-l full" data-unmark="'+id+'">Desfazer marcação</button></div>'
+           :'<div class="mark"><input type="date" id="'+id+'" value="'+(r.s.due<=isoDay(new Date())?r.s.due:isoDay(new Date()))+'" max="'+isoDay(new Date())+'"><button class="btn btn-o" data-mark="'+id+'" data-k="'+r.v.k+'" data-no="'+r.no+'">Marquei</button></div>')+'</div>'}).join('');
+    h+='<p class="note">Calendário Nacional de Vacinação (PNI), do Ministério da Saúde. As vacinas marcadas <b>SBP</b> fazem parte do calendário da Sociedade Brasileira de Pediatria e costumam ser oferecidas na rede privada — converse com a Dra. Joice sobre elas. Confira sempre com a caderneta de papel do seu filho.</p>';
+    b.innerHTML=h;bindAgendar(b);
+    $$('[data-mark]',b).forEach(function(x){x.onclick=function(){var inp=document.getElementById(x.dataset.mark);if(!inp.value){toast('Escolha a data da aplicação.');return}x.disabled=true;
+      rpc('joice_family_vaccine_set',{p_ftoken:ft,p_child:c.id,p_vaccine_key:x.dataset.k,p_dose_no:+x.dataset.no,p_applied_on:inp.value}).then(function(){delete CDATA[c.id];toast('Vacina registrada.');vacinas(c)}).catch(function(e){toast(e.message);x.disabled=false})}});
+    $$('[data-unmark]',b).forEach(function(x){x.onclick=function(){var p=x.dataset.unmark.split('_');x.disabled=true;
+      rpc('joice_family_vaccine_set',{p_ftoken:ft,p_child:c.id,p_vaccine_key:p[1],p_dose_no:+p[2],p_applied_on:null}).then(function(){delete CDATA[c.id];vacinas(c)}).catch(function(e){toast(e.message);x.disabled=false})}});
+  }).catch(function(e){b.innerHTML='<div class="empty">'+esc(e.message)+'</div>'})}
+
+/* ----- diário do bebê (ferramenta 2) ----- */
+var logKind=null;
+function logDesc(it){var d=it.detail||{};
+  if(it.kind==='mamada')return (d.tipo==='mamadeira'?'Mamadeira':'Peito')+(d.lado?' · lado '+d.lado:'')+(d.duracao_min?' · '+d.duracao_min+' min':'')+(d.ml?' · '+d.ml+' ml':'');
+  if(it.kind==='sono')return d.duracao_min?('Dormiu '+d.duracao_min+' min'):'Soneca';
+  if(it.kind==='fralda')return 'Fralda · '+(d.tipo||'');
+  if(it.kind==='temperatura')return 'Temperatura · '+String(d.valor).replace('.',',')+' °C';
+  return it.kind}
+function diario(c){var b=$('#kidBody');
+  function render(cd){var today=isoDay(new Date()),td=(cd.log||[]).filter(function(i){return isoDay(i.happened_at)===today});
+    var sm={mamada:0,sono:0,fralda:0,temp:''};td.forEach(function(i){if(i.kind==='mamada')sm.mamada++;if(i.kind==='sono')sm.sono+=+(i.detail&&i.detail.duracao_min||0);if(i.kind==='fralda')sm.fralda++;if(i.kind==='temperatura'&&!sm.temp)sm.temp=String(i.detail.valor).replace('.',',')+'°'});
+    var h='<div class="sum"><div class="cell"><b>'+sm.mamada+'</b><small>mamadas hoje</small></div><div class="cell"><b>'+(sm.sono>=60?Math.floor(sm.sono/60)+'h'+(sm.sono%60?sm.sono%60+'':''):sm.sono+'min')+'</b><small>de sono hoje</small></div><div class="cell"><b>'+sm.fralda+'</b><small>fraldas hoje</small></div><div class="cell"><b>'+(sm.temp||'—')+'</b><small>última temp.</small></div></div>';
+    h+='<div class="qb">'+[['mamada','i-wa','Mamada'],['sono','i-star','Sono'],['fralda','i-check','Fralda'],['temperatura','i-doc','Temperatura']].map(function(q){return '<button data-q="'+q[0]+'" aria-pressed="'+(logKind===q[0])+'"><svg><use href="#'+q[1]+'"/></svg>'+q[2]+'</button>'}).join('')+'</div><div id="logForm"></div>';
+    var groups={},order=[];(cd.log||[]).forEach(function(i){var d=isoDay(i.happened_at);if(!groups[d]){groups[d]=[];order.push(d)}groups[d].push(i)});
+    if(!order.length)h+='<div class="empty">Nenhum registro ainda. Toque num botão acima para lançar o primeiro — leva segundos.</div>';
+    order.forEach(function(d){var lbl=d===today?'Hoje':d===isoDay(new Date(Date.now()-86400000))?'Ontem':fmtD(d);
+      h+='<div class="dayh">'+lbl+'</div><div class="tl">'+groups[d].map(function(i){return '<div class="logrow"><span class="ic"><svg><use href="#i-check"/></svg></span><span><b>'+esc(logDesc(i))+'</b><small>'+hmTxt(i.happened_at)+'</small></span><button class="del" data-del="'+i.id+'" aria-label="Apagar registro">×</button></div>'}).join('')+'</div>'});
+    h+='<p class="note">Este diário é seu: mostre o resumo para a Dra. Joice na consulta — ele ajuda a entender a rotina do bebê.</p>';
+    b.innerHTML=h;
+    $$('[data-q]',b).forEach(function(x){x.onclick=function(){logKind=logKind===x.dataset.q?null:x.dataset.q;render(cd);if(logKind)logForm(c,cd)}});
+    $$('[data-del]',b).forEach(function(x){x.onclick=function(){rpc('joice_family_log_del',{p_ftoken:ft,p_log_id:x.dataset.del}).then(function(){delete CDATA[c.id];loadCD(c).then(render)}).catch(function(e){toast(e.message)})}});
+    if(logKind)logForm(c,cd)}
+  b.innerHTML='<div class="skel"></div>';loadCD(c).then(render).catch(function(e){b.innerHTML='<div class="empty">'+esc(e.message)+'</div>'})}
+function logForm(c,cd){var f=$('#logForm');if(!f||!logKind)return;var now=new Date(),hh=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),h='';
+  if(logKind==='mamada')h='<label class="field"><span>Tipo</span><select id="lfTipo"><option value="peito">Peito</option><option value="mamadeira">Mamadeira</option></select></label><label class="field"><span>Lado (no peito)</span><select id="lfLado"><option value="esquerdo">Esquerdo</option><option value="direito">Direito</option><option value="ambos">Os dois</option></select></label><label class="field"><span>Duração (min)</span><input id="lfDur" type="number" min="1" max="240" placeholder="Ex.: 15"></label><label class="field"><span>Quantidade (ml, na mamadeira)</span><input id="lfMl" type="number" min="10" max="500" placeholder="Ex.: 120"></label>';
+  else if(logKind==='sono')h='<label class="field"><span>Duração do sono (min)</span><input id="lfDur" type="number" min="1" max="1440" placeholder="Ex.: 50" required></label>';
+  else if(logKind==='fralda')h='<label class="field"><span>Como estava</span><select id="lfTipo"><option value="xixi">Só xixi</option><option value="coco">Só cocô</option><option value="xixi e cocô">Xixi e cocô</option></select></label>';
+  else h='<label class="field"><span>Temperatura (°C)</span><input id="lfTemp" type="number" step="0.1" min="34" max="43" placeholder="Ex.: 37,8" required></label>';
+  f.innerHTML='<form class="panel" id="lfF">'+h+'<label class="field"><span>Horário</span><input id="lfHora" type="time" value="'+hh+'"></label><button class="btn btn-p full" type="submit">Salvar no diário</button></form>';
+  $('#lfF').onsubmit=function(e){e.preventDefault();var t=$('#lfHora').value||hh,at=new Date();var pp=t.split(':');at.setHours(+pp[0],+pp[1],0,0);var det={};
+    if(logKind==='mamada'){det.tipo=$('#lfTipo').value;if(det.tipo==='peito')det.lado=$('#lfLado').value;if($('#lfDur').value)det.duracao_min=+$('#lfDur').value;if($('#lfMl').value)det.ml=+$('#lfMl').value}
+    else if(logKind==='sono'){if(!$('#lfDur').value){toast('Coloque a duração do sono.');return}det.duracao_min=+$('#lfDur').value}
+    else if(logKind==='fralda')det.tipo=$('#lfTipo').value;
+    else{if(!$('#lfTemp').value){toast('Coloque a temperatura.');return}det.valor=+$('#lfTemp').value}
+    rpc('joice_family_log_add',{p_ftoken:ft,p_child:c.id,p_kind:logKind,p_detail:det,p_at:at.toISOString()}).then(function(){delete CDATA[c.id];logKind=null;toast('Registrado no diário.');diario(c)}).catch(function(er){toast(er.message)})}}
+
+/* ----- guia de urgência (ferramenta 3) ----- */
+var URG=[
+{t:'Febre',lv:'mid',lt:'Avalie hoje',sinais:['Bebê com menos de 3 meses e temperatura de 37,8 °C ou mais: procure atendimento no mesmo dia, sem esperar.','Febre por mais de 72 horas, em qualquer idade.','Febre com prostração, sonolência, manchas na pele, vômitos repetidos ou recusa de líquidos: não espere.'],fazer:['Ofereça líquidos e o peito com frequência e vista roupas leves.','Anote a temperatura e o horário — isso ajuda na avaliação.','Não medique por conta própria sem orientação da pediatra.']},
+{t:'Dificuldade para respirar',lv:'em',lt:'Emergência · 192',sinais:['Lábios ou rosto arroxeados.','Costelinhas afundando a cada respiração, gemido ou chiado forte.','Bebê muito molinho, sem conseguir mamar ou chorar.'],fazer:['Ligue 192 ou vá ao pronto-socorro mais próximo agora.','Mantenha a criança sentada ou no colo, inclinada para a frente.']},
+{t:'Engasgo',lv:'em',lt:'Emergência · 192',sinais:['Não consegue chorar, tossir ou respirar.','Fica roxo ou mole.'],fazer:['Bebê (menos de 1 ano): 5 golpes firmes nas costas, com o bebê de bruços no seu antebraço, e depois 5 compressões no peito — repita até desengasgar ou o socorro chegar.','Maiores de 1 ano: compressões abdominais (manobra de Heimlich), por trás, acima do umbigo.','Ligue 192. Se a criança desmaiar, inicie massagem cardíaca se souber fazer.']},
+{t:'Queda e batida na cabeça',lv:'mid',lt:'Avalie hoje',sinais:['Sonolência, dificuldade para acordar ou comportamento estranho.','Vômitos repetidos, convulsão ou choro que não passa.','Moleira abaulada (em bebês) ou saída de líquido/sangue pelo ouvido ou nariz.'],fazer:['Observe a criança de perto nas primeiras 24 horas.','Com qualquer sinal acima, vá ao pronto-socorro.','Queda de altura maior que a da criança, ou de escada/carro em movimento: avalie no pronto-socorro mesmo sem sinais.']},
+{t:'Convulsão',lv:'em',lt:'Emergência · 192',sinais:['Corpo rígido ou se debatendo, olhos virados, sem responder.','Dura mais de 5 minutos, se repete, ou é a primeira vez.'],fazer:['Deite a criança de lado, em lugar seguro, e afaste objetos.','Não coloque nada na boca dela.','Cronometre a duração e ligue 192.']},
+{t:'Desidratação',lv:'mid',lt:'Avalie hoje',sinais:['Sem fazer xixi há mais de 8 horas (fralda seca).','Boca e língua secas, choro sem lágrimas.','Moleira afundada, olhos fundos, muita sonolência.'],fazer:['Ofereça água, peito ou soro de reidratação oral aos pouquinhos e com frequência.','Com os sinais acima, procure atendimento no mesmo dia.']},
+{t:'Manchas na pele',lv:'mid',lt:'Avalie hoje',sinais:['Manchas roxas ou vermelhas que NÃO desaparecem ao apertar (teste: pressione um copo transparente contra a mancha).','Manchas acompanhadas de febre ou prostração: trate como emergência.'],fazer:['Com mancha que não some ao apertar + febre, vá ao pronto-socorro.','Outras manchas novas: anote quando apareceram e fale com a equipe.']},
+{t:'Engoliu algo ou suspeita de envenenamento',lv:'em',lt:'Emergência · 192',sinais:['Engoliu remédio, produto de limpeza, planta, pilha ou bateria.','Vômito, sonolência, salivação excessiva ou queimadura na boca.'],fazer:['Não provoque vômito e não ofereça leite nem comida.','Ligue para o Disque-Intoxicação: 0800 722 6001 — e 192 se houver sintomas.','Leve a embalagem do produto ao atendimento.']}
+];
+function vUrgente(){var v=$('#view');
+  var h='<div class="sect fade" style="margin-top:6px"><h2>É urgente ou pode esperar?</h2>'+
+  '<div class="warnbox"><b>Emergência de verdade? Ligue 192.</b><p>Este guia é orientação geral, baseada no Ministério da Saúde e na Sociedade Brasileira de Pediatria. Ele não substitui a avaliação médica — na dúvida, procure atendimento.</p></div>';
+  h+=URG.map(function(u){return '<div class="urg'+(u.lv==='em'?' em':'')+'"><span class="lv '+u.lv+'">'+u.lt+'</span><h3>'+u.t+'</h3><ul>'+u.sinais.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p style="margin:12px 0 0;font-size:14.5px"><b>O que fazer agora</b></p><ul>'+u.fazer.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+(u.lv!=='em'?'<div class="acts"><a class="btn btn-l" target="_blank" rel="noopener" href="'+waLink('Olá! Sou '+D.parent.name+' e estou com uma dúvida sobre meu filho: ')+'">Falar com a equipe</a><button class="btn btn-o" data-agendar>Pedir um horário</button></div>':'<div class="acts"><a class="btn btn-w" href="tel:192">Ligar 192</a></div>')+'<small>Fonte: orientações do Ministério da Saúde e da Sociedade Brasileira de Pediatria para famílias.</small></div>'}).join('');
+  h+='<p class="note">Conteúdo de orientação geral para famílias. A Dra. Joice revisa este guia; em qualquer situação que preocupe você, procure atendimento presencial.</p></div>';
+  v.innerHTML=h;bindAgendar(v)}
+
+/* ----- introdução alimentar (ferramenta 5) ----- */
+var FOODPH=[
+{t:'Sinais de prontidão (por volta dos 6 meses)',i:['Sustenta bem a cabeça e o tronco e senta com apoio.','Leva objetos e as mãos à boca.','Mostra interesse pela comida dos adultos.','Perde o reflexo de empurrar a comida com a língua.']},
+{t:'6 meses · o começo',i:['Comece com 2 refeições: uma papa de fruta e uma papa principal (almoço).','Consistência: alimentos bem cozidos e amassados com o garfo — nada de liquidificar ou peneirar.','A papa principal combina: um cereal ou tubérculo, uma leguminosa, legumes/verduras e uma proteína.','O leite materno continua sendo o principal alimento — a comida entra como complemento.']},
+{t:'7 a 8 meses',i:['Passe para 3 refeições: almoço, jantar e uma fruta.','Aumente a variedade e deixe a consistência um pouco menos amassada.','Ofereça água nos intervalos, em copo.']},
+{t:'9 a 11 meses',i:['Alimentos picados em pedaços pequenos ou desfiados, evoluindo a consistência.','Estimule a comer com as mãos e a participar da mesa da família.']},
+{t:'A partir de 1 ano',i:['A criança passa a comer a comida da família, com pedaços maiores e pouco sal.','Mantenha 3 refeições e 2 lanches saudáveis ao longo do dia.']},
+{t:'Evitar (Guia Alimentar do Ministério da Saúde)',i:['Açúcar e alimentos ultraprocessados (biscoitos recheados, salgadinhos, refrigerante, achocolatados) — evitar até os 2 anos.','Mel antes de 1 ano (risco de botulismo).','Leite de vaca como bebida principal antes de 1 ano.','Alimentos com risco de engasgo inteiros: uva e tomate-cereja sem cortar no comprimento, pipoca, castanhas inteiras e pedaços duros de cenoura crua.']}
+];
+var FOODCHIPS=['Banana','Maçã raspada','Mamão','Abacate','Batata-doce','Abóbora','Cenoura','Brócolis','Feijão','Lentilha','Ovo cozido','Frango desfiado','Carne moída','Arroz','Macarrão','Mandioca','Inhame','Pera','Manga','Aveia'];
+function alimentos(c){var b=$('#kidBody');var am=ageMonths(c.birth_date),cur=am<6?0:am<7?1:am<9?2:am<12?3:4;
+  function render(cd){var h=FOODPH.slice(0,5).map(function(p,i){return '<div class="phase'+(i===cur?' cur':'')+'"><h4>'+esc(p.t)+(i===cur?' · fase do seu filho':'')+'</h4><ul>'+p.i.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'}).join('');
+    h+='<div class="phase"><h4>Evitar — atenção</h4><ul>'+FOODPH[5].i.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+    h+='<div class="sect"><h2>Alimentos que '+esc(first(c.name))+' já provou</h2>';
+    h+='<div class="foodchips">'+FOODCHIPS.map(function(f){return '<button data-chip="'+esc(f)+'">'+esc(f)+'</button>'}).join('')+'</div>';
+    h+='<form class="panel" id="fdF"><label class="field"><span>Alimento</span><input id="fdFood" type="text" placeholder="Ex.: ovo cozido" required></label><label class="field"><span>Data</span><input id="fdDate" type="date" value="'+isoDay(new Date())+'" max="'+isoDay(new Date())+'"></label><label class="field"><span>Reação observada</span><select id="fdReac"><option value="">Sem reação</option><option>Vermelhidão na pele</option><option>Urticária (vergões)</option><option>Vômito</option><option>Diarreia</option><option>Não gostou / cuspiu</option><option>Outra</option></select></label><label class="field"><span>Detalhe da reação (se houve)</span><input id="fdNote" type="text" placeholder="Ex.: manchas ao redor da boca"></label><button class="btn btn-p full" type="submit">Registrar alimento</button><p class="note">Reação forte (inchaço nos lábios, falta de ar, vômito repetido) é emergência: ligue 192. Registre aqui as reações leves para conversar com a Dra. Joice.</p></form>';
+    var fs=cd.foods||[];h+=fs.length?'<div class="tl">'+fs.map(function(f){return '<div class="logrow"><span class="ic"><svg><use href="#i-book"/></svg></span><span><b>'+esc(f.food)+'</b><small>'+fmtD(f.offered_on)+(f.reaction?' · '+esc(f.reaction):' · sem reação')+'</small></span><button class="del" data-fdel="'+f.id+'" aria-label="Apagar">×</button></div>'}).join('')+'</div>':'<div class="empty">Nenhum alimento registrado ainda.</div>';
+    h+='<p class="note">Fonte: Guia Alimentar para Crianças Brasileiras Menores de 2 Anos (Ministério da Saúde) e Sociedade Brasileira de Pediatria.</p></div>';
+    b.innerHTML=h;
+    $$('[data-chip]',b).forEach(function(x){x.onclick=function(){$('#fdFood').value=x.dataset.chip;$('#fdFood').focus()}});
+    $$('[data-fdel]',b).forEach(function(x){x.onclick=function(){rpc('joice_family_food_del',{p_ftoken:ft,p_food_id:x.dataset.fdel}).then(function(){delete CDATA[c.id];alimentos(c)}).catch(function(e){toast(e.message)})}});
+    $('#fdF').onsubmit=function(e){e.preventDefault();var reac=$('#fdReac').value;if($('#fdNote').value)reac=(reac?reac+' — ':'')+$('#fdNote').value;
+      rpc('joice_family_food_add',{p_ftoken:ft,p_child:c.id,p_food:$('#fdFood').value,p_reaction:reac,p_on:$('#fdDate').value||null}).then(function(){delete CDATA[c.id];toast('Alimento registrado.');alimentos(c)}).catch(function(er){toast(er.message)})}}
+  b.innerHTML='<div class="skel"></div>';loadCD(c).then(render).catch(function(e){b.innerHTML='<div class="empty">'+esc(e.message)+'</div>'})}
+function bindAgendar(root){/* o modal de agendamento abre por delegação global do /assets/agendar.js em [data-agendar] */}
 
 /* curvas */
 var WHO=null;function loadWho(){return WHO?Promise.resolve(WHO):fetch('/crm/who.json').then(function(r){return r.json()}).then(function(d){WHO=d})}
